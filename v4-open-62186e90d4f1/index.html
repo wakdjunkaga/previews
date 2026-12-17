@@ -1512,6 +1512,8 @@ html[data-v4-mobile] :is(#slot, #phone, .glass) {
   cursor: pointer;
 }
 
+#v4-mobile-tools[data-away] { display: none; }
+
 </style>
 <script id="v4-app-view-js">
 (() => {
@@ -1584,6 +1586,30 @@ html[data-v4-mobile] :is(#slot, #phone, .glass) {
       }
     });
     sync();
+
+    // TAI-086 · Step aside while a sheet is open, so the button never covers its close button.
+    const frame = document.querySelector('#course');
+    const shown = page => [...page.querySelectorAll('[role=dialog], dialog[open], .v4-dc')].some(sheet => sheet.getClientRects().length);
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const inner = frame && !frame.hidden && frame.contentDocument;
+      const away = shown(document) || Boolean(inner && shown(inner));
+      tools.toggleAttribute('data-away', away);
+      if (away) tools.open = false;
+    };
+    const watcher = new MutationObserver(() => {
+      if (!queued) { queued = true; requestAnimationFrame(check); }
+    });
+    const watch = page => page && watcher.observe(page, {
+      subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'open', 'style'],
+    });
+    watch(document);
+    if (frame) {
+      watch(frame.contentDocument);
+      frame.addEventListener('load', () => { watch(frame.contentDocument); check(); });
+    }
+    check();
   });
 })();
 
