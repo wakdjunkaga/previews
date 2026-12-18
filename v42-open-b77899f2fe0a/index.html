@@ -1082,13 +1082,56 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
   .dmeta .slb{font-size:14px}.slb{font-size:13.5px}.bt .slb{font-size:13px}
   .askl{font-size:16px;height:52px}.qc.qd{padding:18px 16px}.qtop{font-size:14px;margin-bottom:16px}.fyi{margin:14px 16px 10px;font-size:15px}.ltabs .tabs{padding:0 16px}
 }
+/* ---------- TAI-094 · round 10 ---------- */
+/* 1-2. Yellow pills. Today's card and Lucas's Suggested chip use Teacher AI yellow, like Discover's Suggested chip.
+   Roleplay, Game and place chips are white by default (side panel: Dark brings the ink pills back). */
+.card .chip.k.y,.op-m .sg{background:var(--yellow);color:#211D0E}
+.op-m .sg svg{color:inherit}
+.card.pw .chip.k:not(.y){background:rgba(255,255,255,.95);color:var(--ink)}
+/* 1. At launch only: the screen behind Lucas's sheet is blurred and dimmed until it can't be read. */
+.scrim.focus{background:rgba(17,17,17,.6);-webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.scrim.focus{background:rgba(17,17,17,.92)}}
+/* 3. Review > Words > By topic: a small yellow AI mark on the plain Ask Lucas button. */
+.askl{display:flex;align-items:center;justify-content:center;gap:10px}
+.askl .aim{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.askl .aim svg{width:17px;height:17px}
+/* 4. One outline rule. White on the gray page, on a tint or on a photo: no outline. White on white: a 1 px --line border.
+   Floating layers (bottom bar, menus, sheets) use their shadow. Nothing white has an ink outline. */
+.pill{border:0;box-shadow:none}
+.rnd{border:0}
+.bar.float{border:0}
+.menu{box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.btn.sec{box-shadow:none}
+.sheet .btn.sec{box-shadow:inset 0 0 0 1px var(--line)}
+.input,.chips button,.composer .fld,.ask .fld{border-color:var(--line)}
+.chips button[aria-pressed="true"]{border-color:var(--ink)}
+/* 6. Today's card kinds. The window of "Born on this day" is the Who am I? cutout; the date kind reuses the calendar type. */
+.tb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:inherit}
+.tb img{flex:none;width:auto;height:112%;max-width:none;aspect-ratio:1;object-fit:contain;margin-top:7%}
+.card .win.tv>img,.card .win.tv>video{object-position:50% 22%}
+.op-m video.tv{object-position:50% 22%}
+.op-m .cd{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;align-content:center;flex-wrap:wrap;gap:10px;padding:22px 0 0 14%;color:var(--ink);border-radius:inherit}
+.op-m .tb{justify-content:flex-end}
+.op-m .tb img{margin-right:4%}
+.op-m .cd small,.op-m .cd span{font:700 17px Figtree,sans-serif}
+.op-m .cd b{font:700 84px/1 Literata,serif;letter-spacing:-2px}
+.seg.w2{flex-wrap:wrap;border-radius:20px}
+.seg.w2 button{flex:1 1 46%}
+/* 7. The game card: the art fills the picture window. Spot the difference draws its two living rooms side by side;
+   any other game shows its cutout at window size. */
+.card.game .win.duo{display:flex;gap:6px}
+.card.game .win.duo>svg{flex:1;min-width:0;height:100%;display:block}
+.card.game .win .ga{left:0;top:0;width:100%;height:100%;transform:none;display:flex;align-items:center;justify-content:center}
+.card.game .win .ga img{flex:none;width:auto;height:122%;max-width:128%;margin:0;aspect-ratio:auto;object-fit:contain}
+@media (max-width:350px){.op-m .cd{padding-left:30%;gap:8px}.op-m .cd b{font-size:60px}.op-m .cd small,.op-m .cd span{font-size:15px}
+  .card .win.cal .cd.xr{flex-direction:row;align-items:baseline;gap:8px;padding-top:36px}.card .win.cal .cd.xr b{margin:0}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 10 · December 18</p>
+    <p class="sub">Round 10 (TAI-094) on Prototype 10 · December 18</p>
     <h2>Jump to</h2>
     <div class="jump">
       <button data-a="jump" data-v="opening">Opening</button>
@@ -1128,6 +1171,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
     <h2>More ideas icon</h2>
     <div class="seg" id="dkSeg"><button data-a="deckStyle" data-v="color" aria-pressed="true">Color cards</button><button data-a="deckStyle" data-v="gray" aria-pressed="false">Gray cards</button></div>
     <h2>Today’s card</h2>
+    <div class="seg w2" id="tkSeg"><button data-a="todayKind" data-v="news" aria-pressed="true">News</button><button data-a="todayKind" data-v="born" aria-pressed="false">Born today</button><button data-a="todayKind" data-v="date" aria-pressed="false">Tradition</button><button data-a="todayKind" data-v="help" aria-pressed="false">Advice</button></div>
+    <h2>News card media</h2>
     <div class="seg" id="todSeg"><button data-a="todayStyle" data-v="video" aria-pressed="true">Video</button><button data-a="todayStyle" data-v="photo" aria-pressed="false">Photo</button><button data-a="todayStyle" data-v="none" aria-pressed="false">No media</button></div>
     <h2>Teacher photos</h2>
     <div class="seg" id="facSeg"><button data-a="faceStyle" data-v="flat" aria-pressed="true">Still</button><button data-a="faceStyle" data-v="own" aria-pressed="false">Moving</button></div>
@@ -1135,11 +1180,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
     <div class="seg" id="ansSeg"><button data-a="ansStyle" data-v="round" aria-pressed="true">Round</button><button data-a="ansStyle" data-v="pill" aria-pressed="false">Pill</button><button data-a="ansStyle" data-v="below" aria-pressed="false">Below</button></div>
     <h2>Bottom bar</h2>
     <div class="seg" id="barSeg"><button data-a="barStyle" data-v="float" aria-pressed="true">Floating</button><button data-a="barStyle" data-v="fixed" aria-pressed="false">Fixed</button></div>
+    <h2>Other card pills</h2>
+    <div class="seg" id="plSeg"><button data-a="pillStyle" data-v="white" aria-pressed="true">White</button><button data-a="pillStyle" data-v="ink" aria-pressed="false">Dark</button></div>
     <h2>Question card</h2>
-    <div class="seg" id="qcSeg"><button data-a="qcStyle" data-v="wheat" aria-pressed="true">Wheat</button><button data-a="qcStyle" data-v="teacher" aria-pressed="false">Teacher’s tint</button></div>
+    <div class="seg" id="qcSeg"><button data-a="qcStyle" data-v="yellow" aria-pressed="true">Pale yellow</button><button data-a="qcStyle" data-v="teacher" aria-pressed="false">Teacher’s tint</button></div>
     <h2>Notes</h2>
     <ul>
-      <li>Speak: today’s card first, then starters, a roleplay, a game.</li>
+      <li>Opening: blurred backdrop at launch only, not What next?</li>
+      <li>Speak: today’s card first, four kinds; only Today is yellow.</li>
+      <li>White on gray: no outline. White on white: thin line.</li>
       <li>Choose a teacher: the selected tile shows the bio.</li>
       <li>Cards show English; no time estimates.</li>
       <li>Ask Lucas: photo opens his bio; What next? reopens the opener.</li>
@@ -1149,7 +1198,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
       <li>Read: Browse more opens Library and For you.</li>
       <li>Stories show their source before the level.</li>
       <li>Words by topic: Ask Lucas what to focus on.</li>
-      <li>Challenge today: compare the two card tints above.</li>
+      <li>Challenge today: pale yellow card, or the teacher’s tint.</li>
     </ul>
   </aside>
   <div class="phoneWrap" id="wrap"><div class="phone" id="phone"></div></div>
@@ -1193,8 +1242,23 @@ const LUCAS = MEDIA['face-lucas-s.webp'];
 /* Speak cards: two kinds. "ask" = teacher + starter. "news" = timely, dated media. */
 /* TAI-089: four kinds of suggestion. 'news' is today's card: always first, tied to the day and the real world, with a
    video, a photo or no media (S.today). 'ask' is a starter from a teacher. 'rp' and 'game' point at RP and GAMES. */
+/* TAI-094: four kinds of today's card (S.tkind, side panel). Each keeps the layout: one French sentence, its English and
+   the answer button; each opens its teacher's chat and has a sample reply. tk = the kind; place = the second chip;
+   lucas = Lucas's line on the opening sheet. Born on this day: Laurent Voulzy, born in Paris on December 18, 1948
+   (checked December 18, 2026: Wikipedia, IMDb). Christmas is seven days after December 18. The advice card is V4's. */
+const TODAYS = {
+  born:{id:'born',kind:'news',tk:'born',t:'claire',date:'Today',place:'Born on this day',bg:'var(--lilac)',lucas:'Claire has a birthday riddle for December 18.',
+   fr:'Quel chanteur français est né un 18 décembre ?',en:'Which French singer was born on December 18?',
+   full:[['Aujourd’hui, c’est l’anniversaire d’un chanteur français très connu. Il est né à Paris le 18 décembre 1948.','Today is the birthday of a very famous French singer. He was born in Paris on December 18, 1948.'],['Il écrit ses chansons avec son ami Alain Souchon. Une de ses chansons s’appelle « Rockollection ».','He writes his songs with his friend Alain Souchon. One of his songs is called “Rockollection.”'],['Alors, quel chanteur français est né un 18 décembre ?','So, which French singer was born on December 18?']]},
+  date:{id:'xmas',kind:'news',tk:'date',t:'jeanne',date:'Today',place:'Christmas',lucas:'Christmas is a week away. Jeanne has a question for you.',
+   fr:'Chez toi, on mange quoi pendant les fêtes ?',en:'What do people eat during the holidays where you live?',
+   full:[['Dans une semaine, c’est Noël ! En France, on mange souvent une bûche de Noël : c’est un gâteau en forme de bûche, souvent au chocolat.','Christmas is in a week! In France, people often eat a bûche de Noël: a cake shaped like a log, often chocolate.'],['Et chez toi, on mange quoi pendant les fêtes ?','And where you live, what do people eat during the holidays?']]},
+  help:{id:'advice',kind:'news',tk:'help',t:'gabriel',date:'Today',place:'Needs your advice',lucas:'Gabriel needs your advice today.',
+   fr:'Tu as des conseils pour un premier rendez-vous ?',en:'Do you have any tips for a first date?',
+   full:[['Demain, j’ai un premier rendez-vous avec une fille que j’aime bien… Je suis un peu stressé !','Tomorrow I have a first date with a girl I really like… I’m a bit nervous!'],['Tu as des conseils pour un premier rendez-vous ?','Do you have any tips for a first date?']]}
+};
 const CARDS = [
-  {id:'snow',kind:'news',t:'elisa',date:'Dec 17',place:'Paris',video:MEDIA['loop.mp4'],poster:MEDIA['seine.jpg'],
+  {id:'snow',kind:'news',tk:'news',lucas:'Look what Elisa caught on camera in Paris yesterday.',t:'elisa',date:'Dec 17',place:'Paris',video:MEDIA['loop.mp4'],poster:MEDIA['seine.jpg'],
    lead:'Hier soir, il a neigé à Paris !',leadEn:'Last night it snowed in Paris!',fr:'Et chez toi, il neige en hiver ?',en:'And where you live, does it snow in winter?',
    full:[['Hier soir, il a neigé à Paris ! Ici, ça n’arrive pas souvent : deux ou trois fois par an. Les toits étaient tout blancs.','Last night it snowed in Paris! Here, that doesn’t happen often: two or three times a year. The roofs were all white.'],['Et chez toi, il neige en hiver ?','And where you live, does it snow in winter?']]},
   {id:'c1',kind:'ask',t:'claire',fr:'Tu préfères la mer ou la montagne ?',en:'Do you prefer the sea or the mountains?'},
@@ -1214,6 +1278,7 @@ const POSTCARDS = [
   {id:'noel',kind:'news',t:'jeanne',date:'Dec 2',place:'Strasbourg',img:MEDIA['av-xmasW.jpg'],when:'Earlier in December',fr:'Tu aimes les marchés de Noël ?',en:'Do you like Christmas markets?',
    full:[['Je suis au marché de Noël de Strasbourg. Il y a des lumières partout !','I’m at the Strasbourg Christmas market. There are lights everywhere!'],['Et toi, tu aimes les marchés de Noël ?','What about you, do you like Christmas markets?']]}
 ].map(p=>p.c?{...CARDS.find(c=>c.id===p.c),...p}:p);
+TODAYS.news=CARDS[0];
 const HISTORY = [
   {t:'charles',time:'9:41',last:'Tu fais quoi ce week-end ?',un:true,card:'c2'},
   {t:'elisa',time:'9:12',last:'Et chez toi, il neige en hiver ?',un:true,card:'snow'},
@@ -1304,7 +1369,8 @@ CARDS_RV.mistakes[1] = {said:['J’ai ','allé',' à Lyon hier.'],fix:['Je ','su
 
 const S = {deck:'color',today:'video',faces:'flat',tch:'soft',ans:'round',rvOpen:null,srcKind:'all',src:null,pDay:12,wView:'map',wLvl:'A1',wSt:'all',chTab:'board',bSeg:'Today',libLvl:'A2',libOpen:{},bar:'float',pins:{charles:true},topicGrp:'Starters',topicT:'charles',topicLvl:1,tab:'speak',dRead:0,dWatch:0,speakTab:'chat',discTab:'read',rvTab:'cards',card:0,cardTeacher:{},pick:{words:true,recall:false,mistakes:true}};
 applyFaces();
-Object.assign(S,{libTab:'lib',libMenu:false,fyNew:1,qcard:'wheat'}); /* TAI-093 */
+Object.assign(S,{libTab:'lib',libMenu:false,fyNew:1,qcard:'yellow'}); /* TAI-093; TAI-094: pale yellow */
+Object.assign(S,{tkind:'news',pills:'white'}); /* TAI-094 */
 
 /* Icons */
 const P = {
@@ -1390,14 +1456,30 @@ const nb=x=>x.replace(/ ([?!:;»])/g,'\u00A0$1').replace(/([\wÀ-ÿ]+-[\wÀ-ÿ]+
 /* A starter shows the teacher's video avatar: the frontend photo with its resting loop, whatever S.faces says.
    Without a loop it falls back to the large still, then to the round photo on the teacher's palette color. */
 function cardFace(k){const f=FACE[k]||{},t=T[k];return f.own&&f.own.loop?{big:f.own.big,loop:f.own.loop,floor:'#141414'}:t.big?{big:t.big,floor:t.bg}:null}
+/* TAI-094: Spot the difference, drawn to fill the window: two living rooms with three differences (couch, picture, cat). */
+function diffArt(){
+  const o='stroke="#111111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+  const room=(sofa,seat,pic,cat)=>`<svg viewBox="0 0 120 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="170" fill="#F8EDD5"/><rect y="118" width="120" height="52" fill="#EAD6C8"/><path d="M0 118h120" ${o}/>
+    <rect x="64" y="34" width="34" height="26" rx="3" fill="#FFFFFF" ${o}/>${pic}
+    <path d="M31 104V72" fill="none" ${o}/><path d="M22 72h18l-4.500-15h-9Z" fill="#FFDF57" ${o}/>
+    <ellipse cx="62" cy="146" rx="38" ry="9" fill="#E4D9EC" ${o}/>
+    <path d="M38 124v7M90 124v7" ${o}/><rect x="34" y="82" width="60" height="30" rx="9" fill="${sofa}" ${o}/><rect x="28" y="98" width="15" height="27" rx="6.5" fill="${sofa}" ${o}/><rect x="85" y="98" width="15" height="27" rx="6.5" fill="${sofa}" ${o}/><rect x="42" y="105" width="44" height="18" rx="5" fill="${seat}" ${o}/>${cat}</svg>`;
+  const cat=`<path d="M76 146c-7 0-9-10 0-11h8c8 1 8 11 0 11Z" fill="#111111"/><circle cx="90" cy="133" r="5.5" fill="#111111"/><path d="M85.500 131l-.5-7 5 3.500M94.500 131l.5-7-5 3.500" fill="#111111"/><path d="M71 142c-6 1-9-3-7-8" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"/>`;
+  return room('#5BAFD3','#CDE7F2','<circle cx="81" cy="47" r="7" fill="#DBA63C"/>','')+room('#196554','#CFE1C6','<path d="M68 57l9-13 5 6 4-4 9 11Z" fill="#196554"/>',cat);
+}
+function todayWin(c,t,tl=''){
+  if(c.tk==='born')return `<div class="win" style="background:${c.bg}"><span class="tb"><img src="${GIMG.who}" alt=""></span>${tl}</div>`;
+  if(c.tk==='date')return `<div class="win cal" style="background:${t.tint}">${tl}<div class="cd xr"><small>Christmas in</small><b>7</b><span>days</span></div></div>`;
+  if(c.tk==='help'){const f=FACE[c.t].own;return `<div class="win tv" style="background:#141414"><img src="${f.big}" alt=""><video class="mv lp" src="${f.loop}" muted loop playsinline preload="auto"></video>${tl}</div>`}
+  return S.today==='none'?`<div class="win cal" style="background:${t.tint}">${tl}<div class="cd"><small>Friday</small><b>18</b><span>December</span></div></div>`
+    :`<div class="win" style="background:#333">${S.today==='video'?`<video class="mv" src="${c.video}" poster="${c.poster}" muted loop playsinline></video>`:`<img src="${c.poster}" alt="">`}${tl}</div>`;
+}
 function speakCard(c,i){
   const k=cardTeacher(c), t=T[k], chips=x=>`<div class="tl">${x}</div>`;
   let cls, win, by='', bg='';
   if(c.kind==='news'){
     cls='news';
-    const tl=chips(`<span class="chip k">Today</span><span class="chip">${c.place}</span>`);
-    win=S.today==='none'?`<div class="win cal" style="background:${t.tint}">${tl}<div class="cd"><small>Friday</small><b>18</b><span>December</span></div></div>`
-      :`<div class="win" style="background:#333">${S.today==='video'?`<video class="mv" src="${c.video}" poster="${c.poster}" muted loop playsinline></video>`:`<img src="${c.poster}" alt="">`}${tl}</div>`;
+    win=todayWin(c,t,chips(`<span class="chip k y">Today</span><span class="chip">${c.place}</span>`)); /* TAI-094 */
     by=`<div class="by"><img class="pa" src="${t.av}" alt=""><span class="m"><b>${t.name}</b></span></div>`;
   } else if(c.kind==='rp'){
     const r=RP.find(x=>x.k===c.rp); cls='scene'; bg='#222222';
@@ -1405,14 +1487,14 @@ function speakCard(c,i){
     by=`<div class="by"><img class="pa" src="${t.av}" alt=""><span class="m"><b>${c.title}</b><small>${r.role}</small></span></div>`;
   } else if(c.kind==='game'){
     const x=GAMES.find(g=>g.k===c.game); cls='game'; bg=c.bg||x.bg; /* a palette tint, as in TAI-090 revision 2 */
-    win=`<div class="win"><span class="ga">${gart(x.k)}</span>${chips('<span class="chip k">Game</span>')}</div>`;
+    win=`<div class="win${x.k==='diff'?' duo':''}">${x.k==='diff'?diffArt():`<span class="ga">${gart(x.k)}</span>`}${chips('<span class="chip k">Game</span>')}</div>`; /* TAI-094: the art fills the window */
     by=`<div class="by"><img class="pa" src="${t.av}" alt=""><span class="m"><b>${x.t}</b><small>With ${t.name}</small></span></div>`;
   } else {
     const f=cardFace(k); cls='port'; bg=f?f.floor:t.tint;
     win=`<div class="win">${f?`<img src="${f.big}" alt="">${f.loop?`<video class="mv lp" src="${f.loop}" muted loop playsinline preload="auto"></video>`:''}`:`<img class="sm" src="${t.av}" alt="">`}
       ${chips(`<button class="chip swap" data-a="swapTeacher" data-v="${c.id}" aria-label="${t.name}. Change teacher"><b>${t.name}</b>${ic('swap',15,2.4)}</button>`)}</div>`;
   }
-  return `<div class="card a-${S.ans} ${cls}" data-i="${i}"${bg?` style="background:${bg};--floor:${bg}"`:''}>${win}
+  return `<div class="card a-${S.ans} ${cls}${S.pills==='white'?' pw':''}" data-i="${i}"${bg?` style="background:${bg};--floor:${bg}"`:''}>${win}
     <div class="pan">${by}<div class="qr"><div class="bt"><p class="q">${nb(c.fr)}</p><p class="en">${c.en}</p></div>${ansBtn(i,t,c)}</div></div></div>`;
 }
 /* Only the card in view plays: its loop fades in over the still. */
@@ -1526,7 +1608,7 @@ function renderWords(){
       <div class="wtip" id="wtip" hidden></div></div>`;
   } else if(S.wView==='topic'){
     const TT=[['Travel','travel',70,22],['Food','food',60,24],['Home','everyday',54,20],['Your city','city',48,18],['Weekend','weekend',46,22],['Arts','arts',38,16]];
-    h+=`<button class="askl" data-a="focusAsk">Ask Lucas what to focus on</button>
+    h+=`<button class="askl" data-a="focusAsk"><span class="aim">${SPK2}</span>Ask Lucas what to focus on</button>
     <div class="tgrid"><button class="tmake" data-a="toast" data-v="Make your own topic"><span>${ic('plus',22,2.4)}</span>Make your own</button>
     ${TT.map(([nm,k,a,p])=>`<button class="ttile" style="background:${TCOL[k][0]}" data-a="toast" data-v="Opens ${nm} words"><span class="pp">${a}%</span><img src="${TIMG[k]}" alt=""><span><span class="nm">${nm}<span data-a="toast" data-v="Practice ${nm} words in a chat">${ic('speak',18)}</span></span><span class="mbar"><i style="width:${a-p}%;background:var(--pine)"></i><i style="width:${p}%;background:var(--seine)"></i></span></span></button>`).join('')}</div>`;
   } else {
@@ -1594,7 +1676,7 @@ function renderChallenge(){
         ${L.map((r,i)=>{const [sc,sub]=row(r);return `<div class="lr ${r[0]==='You'?'me':''}"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span>${ini(r[0])}<span class="nm"><b>${r[0]}</b><small>${sub}</small></span>${sc}</div>`}).join('')}</div></div></div>`;
   } else if(S.chTab==='today'){
     h+=`<div class="body"><div class="chb">
-      <div class="qc qd" style="background:${S.qcard==='teacher'?T.charles.tint||'var(--park)':'var(--wheatT)'}"><div class="qtop"><span>Question of the day</span><span class="qday">Day 12 of 30</span></div>
+      <div class="qc qd" style="background:${S.qcard==='teacher'?T.charles.tint||'var(--park)':'#FFE992'}"><div class="qtop"><span>Question of the day</span><span class="qday">Day 12 of 30</span></div>
         <div class="qa"><img src="${T.charles.av}" alt=""><span><b>Charles asks</b><small>312 answered</small></span></div>
         <p class="qq">What are you going to do this weekend?</p>
         <button class="btn wide" data-a="qAnswer">${ic('mic',20)}Answer Charles</button></div>
@@ -1740,7 +1822,7 @@ function openCardChat(c){
   if(c.kind==='rp'){const r=RP.find(x=>x.k===c.rp);return chatPage(r.who,`<span class="daymark">Roleplay · ${r.t}</span><p class="cnote">${r.role} · ${r.place}</p>`+bubble(r.fr,r.en),{reply:r.k})}
   if(c.kind==='game'){const x=GAMES.find(g=>g.k===c.game);return chatPage(x.who,`<span class="daymark">Game · ${x.t}</span><p class="cnote">${x.hook}</p>`+bubble(x.fr,x.en),{reply:x.k})}
   if(c.kind==='news'){
-    m=`<span class="daymark">${c.date}</span>`+(S.today==='none'?'':`<div class="msg media">${S.today==='video'&&c.video?`<video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video>`:`<img src="${c.poster||c.img}" alt="">`}<div class="cap"><span>${c.place}</span><span>${c.date}</span></div></div>`)+`
+    m=`<span class="daymark">${c.date}</span>`+(S.today==='none'||(c.tk&&c.tk!=='news')?'':`<div class="msg media">${S.today==='video'&&c.video?`<video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video>`:`<img src="${c.poster||c.img}" alt="">`}<div class="cap"><span>${c.place}</span><span>${c.date}</span></div></div>`)+`
      <div class="msg voice"><button class="pl" data-a="toast" data-v="Plays ${T[tid].name}’s voice message">${ic('play',16)}</button>${wave(26)}<small>0:09</small></div>`
      + c.full.map(([f,e])=>bubble(f,e)).join('');
   } else m+=bubble(c.fr,c.en);
@@ -1752,6 +1834,9 @@ const REPLIES={
   c2:[['Ce week-end, je vais au cinéma avec des amis.','This weekend, I’m going to the movies with friends.'],['Super ! Vous allez voir quel film ?','Great! Which movie are you going to see?']],
   c3:[['Mon plat préféré, c’est la ratatouille.','My favorite dish is ratatouille.'],['Miam ! Tu la prépares toi-même ?','Yum! Do you make it yourself?']],
   '':[['Bonjour ! Je voudrais parler de mon week-end.','Hello! I’d like to talk about my weekend.'],['Avec plaisir ! Qu’est-ce que tu as fait ?','Gladly! What did you do?']],
+  born:[['Je ne sais pas… C’est Johnny Hallyday ?','I don’t know… Is it Johnny Hallyday?'],['Non, ce n’est pas lui ! C’est Laurent Voulzy. Il a 78 ans aujourd’hui. Tu connais ses chansons ?','No, it’s not him! It’s Laurent Voulzy. He turns 78 today. Do you know his songs?']],
+  xmas:[['Chez moi, on mange de la dinde et beaucoup de gâteaux.','Where I live, we eat turkey and lots of cakes.'],['Miam ! Et qui fait la cuisine chez toi ?','Yum! And who does the cooking at your place?']],
+  advice:[['Ne stresse pas ! Sois toi-même et pose-lui des questions.','Don’t stress! Be yourself and ask her questions.'],['Merci, c’est un bon conseil ! Et on va où : au café ou au cinéma ?','Thanks, that’s good advice! And where should we go: a café or the movies?']],
   market:[['Bonjour ! Je voudrais un kilo de pommes, s’il vous plaît.','Hello! I’d like a kilo of apples, please.'],['Voilà ! Et avec ça ?','Here you go! Anything else?']],
   lost:[['Bonjour ! Je cherche la station de métro.','Hello! I’m looking for the metro station.'],['C’est tout près ! Allez tout droit, puis tournez à gauche.','It’s very close! Go straight, then turn left.']],
   hotel:[['Bonsoir ! Oui, j’ai une réservation au nom de Sam.','Good evening! Yes, I have a reservation under the name Sam.'],['Parfait ! C’est pour deux nuits, c’est ça ?','Perfect! It’s for two nights, right?']],
@@ -1767,7 +1852,7 @@ const REPLIES={
 };
 
 /* Sheets */
-function openSheet(html,cls=''){sheet.innerHTML='<div class="grab"></div>'+html;scrim.className='scrim on'+(cls.includes('lite')?' soft':'');sheet.className='sheet on '+cls;sheet.tabIndex=-1;setTimeout(()=>sheet.focus({preventScroll:true}),300)} /* TAI-092: focus the sheet, not its first button (the close button looked selected) */
+function openSheet(html,cls='',scr=''){sheet.innerHTML='<div class="grab"></div>'+html;scrim.className='scrim on'+(cls.includes('lite')?' soft':'')+(scr?' '+scr:'');sheet.className='sheet on '+cls;sheet.tabIndex=-1;setTimeout(()=>sheet.focus({preventScroll:true}),300)} /* TAI-092: focus the sheet, not its first button (the close button looked selected) */
 function closeSheet(){scrim.classList.remove('on');sheet.classList.remove('on')}
 function teacherSheet(){
   const ctx={speak:'Speak',discover:S.discTab==='read'?'Discover · Read':'Discover · Watch',review:'Review',challenge:'Challenge'}[S.tab];
@@ -1785,20 +1870,25 @@ function lucasBio(){
   <button class="btn wide" data-a="teacherBack">${ic('spark',20)}Ask Lucas</button></div>`,'tall');
 }
 /* Prototype 7: Lucas's opening suggestion, shown on load. One pick, three more ideas, and Ask Lucas. */
-function openingSheet(){
-  const c=CARDS[0], t=T[c.t];
+/* TAI-094: launch=true (app start, the Opening jump) blurs and dims the screen behind; What next? keeps the usual scrim. */
+function openingSheet(launch){
+  const c=CARDS[0], t=T[c.t], f=c.tk==='help'&&FACE[c.t].own;
+  const media=c.tk==='born'?`<span class="tb" style="background:${c.bg}"><img src="${GIMG.who}" alt=""></span>`
+    :c.tk==='date'?`<span class="cd" style="background:${t.tint}"><small>Christmas in</small><b>7</b><span>days</span></span>`
+    :f?`<video class="tv" src="${f.loop}" poster="${f.big}" muted loop playsinline autoplay></video>`
+    :`<video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video>`;
   const more=[['read','Paris a un problème de rats','Read · Continue, page 3 of 5',`<span class="ot" style="background:var(--sand)"><img src="${MEDIA['read-rats.webp']}" alt=""></span>`],
     ['review','14 new words','Review · Suggested set',`<span class="ot" style="background:var(--yellow)">${ic('review',22)}</span>`],
     ['today','Charles’s question of the day','Challenge · Day 12 of 30',`<span class="ot av"><img src="${T.charles.av}" alt=""></span>`]];
   openSheet(`<div class="op">
     <div class="op-h"><h3>Salut, Sam !</h3><button class="x" data-a="closeSheet" aria-label="Close">${ic('x',18,2.4)}</button></div>
-    <p class="op-l"><span>Look what Elisa caught on camera in Paris yesterday.</span></p>
-    <button class="op-m" data-a="opStart" aria-label="Open Elisa’s message"><video src="${c.video}" poster="${c.poster}" muted loop playsinline autoplay></video><span class="chip sg">${ic('spark',14)}Suggested</span><img class="oa" src="${t.av}" alt=""></button>
+    <p class="op-l"><span>${c.lucas}</span></p>
+    <button class="op-m" data-a="opStart" aria-label="Open ${t.name}’s message">${media}<span class="chip sg">${ic('spark',14)}Suggested</span><img class="oa" src="${t.av}" alt=""></button>
     <p class="op-q">${c.fr}</p><p class="op-en">${c.en}</p>
     <button class="btn wide" data-a="opStart">${ic('mic',20)}Answer ${t.name}</button>
     <button class="op-more" data-a="opMore" aria-expanded="false"><span class="opdeck ${S.deck==='gray'?'gray':''}" aria-hidden="true"><i></i><i></i><i></i></span><b>More ideas</b>${ic('down',20,2.4)}</button>
     <div class="op-list" id="opList" hidden>${more.map(([k,b,s,tile])=>`<button class="op-r" data-a="opGo" data-v="${k}">${tile}<span class="m"><b>${b}</b><small>${s}</small></span>${ic('right',18,2.4)}</button>`).join('')}</div>
-    <button class="op-ask" data-a="teacher">${SPK2}Ask Lucas</button></div>`,'tall');
+    <button class="op-ask" data-a="teacher">${SPK2}Ask Lucas</button></div>`,'tall',launch?'focus':'');
 }
 function addSheet(){
   if(S.discTab==='watch'){
@@ -2082,7 +2172,7 @@ function onAct(e){
     case 'teacherBack': teacherSheet();break;
     case 'lucasBio': lucasBio();break;
     case 'whatNext': openingSheet();break;
-    case 'deckStyle': S.deck=v;syncSegs();closePage(true);S.tab='speak';S.speakTab='chat';render();openingSheet();break;
+    case 'deckStyle': S.deck=v;syncSegs();closePage(true);S.tab='speak';S.speakTab='chat';render();openingSheet(true);break;
     case 'answer': openCardChat(CARDS[S.card]);break;
     case 'swapTeacher': teacherPage('swap',v);break;
     case 'newChat': teacherPage('new');break;
@@ -2136,7 +2226,9 @@ function onAct(e){
     case 'barStyle': S.bar=v==='toggle'?(S.bar==='float'?'fixed':'float'):v;syncSegs();closeSheet();render();break;
     case 'tchStyle': S.tch=v==='next'?{soft:'white',white:'plain',plain:'soft'}[S.tch]:v;syncSegs();closeSheet();render();break;
     case 'faceStyle': S.faces=v==='next'?(S.faces==='flat'?'own':'flat'):v;applyFaces();syncSegs();closeSheet();if(v!=='next'&&!app.querySelector('#tlist')){closePage(true);S.tab='speak';S.speakTab='chat'}render();if(app.querySelector('#tlist'))drawTList();break;
-    case 'todayStyle': S.today=v;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
+    case 'todayKind': S.tkind=v;CARDS[0]=TODAYS[v];syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
+    case 'pillStyle': S.pills=v;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';render();break;
+    case 'todayStyle': S.today=v;S.tkind='news';CARDS[0]=TODAYS.news;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
     case 'ansStyle': S.ans=v==='next'?{round:'pill',pill:'below',below:'round'}[S.ans]:v;syncSegs();closeSheet();if(v!=='next'){closePage(true);S.tab='speak';S.speakTab='chat'}render();break;
     case 'answerCard': openCardChat(CARDS[+v]);break;
     case 'opStart': closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();openCardChat(CARDS[0]);break;
@@ -2150,7 +2242,7 @@ function onAct(e){
     case 'allWords': closePage(true);S.tab='review';S.rvTab='words';S.wView='map';render();break;
     case 'join': joinPage();break;
     case 'topics': openTopicsOrCard();break;
-    case 'openHist':{const h=HISTORY[+v];h.un=false;if(h.card){openCardChat(CARDS.find(c=>c.id===h.card))}else chatPage(h.t,'<span class="daymark">'+h.time+'</span>'+h.m.map(([f,e,me])=>bubble(f,e,me)).join(''));break}
+    case 'openHist':{const h=HISTORY[+v];h.un=false;if(h.card){openCardChat(CARDS.find(c=>c.id===h.card)||TODAYS.news)}else chatPage(h.t,'<span class="daymark">'+h.time+'</span>'+h.m.map(([f,e,me])=>bubble(f,e,me)).join(''));break}
     case 'back': if(app.querySelector('.page.sess-p'))SESS=null;closePage();render();break;
     case 'tr':{const on=el.getAttribute('aria-pressed')!=='true';el.setAttribute('aria-pressed',on);el.style.background=on?'var(--yellow)':'';app.querySelectorAll('.page .en').forEach(x=>x.hidden=!on);break}
     case 'rec':{
@@ -2193,7 +2285,7 @@ function onAct(e){
   }
 }
 function openTopicsOrCard(){topicsPage()}
-function syncSegs(){[['barSeg',S.bar],['tchSeg',S.tch],['ansSeg',S.ans],['facSeg',S.faces],['todSeg',S.today],['dkSeg',S.deck]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
+function syncSegs(){[['barSeg',S.bar],['tchSeg',S.tch],['ansSeg',S.ans],['facSeg',S.faces],['todSeg',S.today],['dkSeg',S.deck],['tkSeg',S.tkind],['plSeg',S.pills]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
 function mix(){
   const D={words:CARDS_RV.words.map(c=>({...c,type:'word'})),recall:CARDS_RV.recall.map(c=>({...c,type:'recall'})),mistakes:CARDS_RV.mistakes.map(c=>({...c,type:'mistake'}))};
   const pk=rvPicked(), L=[];for(let i=0;i<3;i++)pk.forEach(k=>{if(D[k][i])L.push(D[k][i])});return L;
@@ -2202,7 +2294,7 @@ function jump(v){
   closeSheet();closePage(true);
   const go=t=>{S.tab=t;render()};
   if(v==='speak'){S.speakTab='chat';go('speak')}
-  else if(v==='opening'){S.speakTab='chat';go('speak');openingSheet()}
+  else if(v==='opening'){S.speakTab='chat';go('speak');openingSheet(true)}
   else if(v==='history'){S.speakTab='history';go('speak')}
   else if(v==='snow'){S.card=0;S.speakTab='chat';go('speak');openCardChat(CARDS[0])}
   else if(v==='discover'){S.discTab='read';go('discover')}
@@ -2238,7 +2330,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(sheet.classList.
 function fit(){const w=document.getElementById('wrap');if(innerWidth<=760){w.style.transform='';w.style.margin='';return}const s=Math.min(1,(innerHeight-40)/844);w.style.transform=`scale(${s})`;w.style.margin=`${-(844*(1-s))/2}px ${-(390*(1-s))/2}px`}
 addEventListener('resize',fit);fit();
 render();
-setTimeout(openingSheet,400);
+/* TAI-094 check hook: #game=who (ttl, job, taboo, list) puts another game on the carousel's game card. */
+{const g=GAMES.find(x=>x.k===(location.hash.match(/game=(\w+)/)||[])[1]);if(g){Object.assign(CARDS[4],{game:g.k,t:g.who,bg:g.bg,fr:g.fr.length>46?g.t+' !':g.fr,en:g.t});render()}}
+setTimeout(()=>openingSheet(true),400);
 })();
 </script>
 </body>
