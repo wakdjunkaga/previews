@@ -1490,13 +1490,60 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 .fshelp{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
 .fshelp li{counter-increment:s;display:flex;align-items:center;gap:12px;font:500 17px/1.35 Inter,sans-serif}
 .fshelp li::before{content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font:700 15px Figtree,sans-serif}
+
+/* ───── TAI-108 · Ways into the libraries ─────
+   The first label on a card says where the card comes from, and a tap goes there. One small chevron marks it.
+   The label keeps its size; the tap area around it is 44 px high. */
+.chip.src{gap:5px;padding-right:9px;cursor:pointer;white-space:nowrap}
+.card .chip.src{position:relative}
+.chip.src::before{content:"";position:absolute;left:-4px;right:-3px;top:50%;height:44px;transform:translateY(-50%)}
+.chip.src>svg:last-child{flex:none;margin-left:-3px;opacity:.6}
+.card.print.port .win img.topic-art{top:44px;height:calc(100% - 68px)}
+@container (height < 435px) or (width < 300px){.card.print.port .win img.topic-art{top:36px;height:calc(100% - 58px)}}
+/* Browse more on Read and Watch, in the style of More ideas on Speak: a colorful icon and a bold label. */
+.dfoot{padding-left:20px}
+.dfoot .bm{border:0;background:none;display:flex;align-items:center;gap:10px;height:56px;padding:0;min-width:0;font:800 20px Figtree,sans-serif;color:var(--ink);white-space:nowrap;text-align:left}
+.bkdeck,.vdeck{position:relative;flex:none;width:48px;height:42px;transform:scale(1.12);transform-origin:left center;margin-right:6px}
+.bkdeck i,.vdeck i{position:absolute;box-shadow:0 0 0 2px #FFFFFF,0 1px 3px rgba(0,0,0,.12)}
+/* Read: three thick book spines on a shelf, the last one leaning. */
+.bkdeck i{width:11px;border-radius:4px}
+.bkdeck i:nth-child(1){left:5px;top:10px;height:27px;background:var(--sand)}
+.bkdeck i:nth-child(2){left:18px;top:5px;height:32px;background:var(--park)}
+.bkdeck i:nth-child(3){left:33px;top:9px;height:28px;background:var(--yellow);transform:rotate(-14deg);transform-origin:100% 100%}
+.bkdeck::after{content:"";position:absolute;left:1px;right:1px;top:38px;height:3px;border-radius:2px;background:var(--wheat)}
+/* Watch: three video frames, with a play triangle on the front one. */
+.vdeck i{width:30px;height:21px;border-radius:7px}
+.vdeck i:nth-child(1){left:2px;top:3px;background:var(--sand)}
+.vdeck i:nth-child(2){left:9px;top:10px;background:var(--park)}
+.vdeck i:nth-child(3){left:16px;top:17px;background:var(--yellow)}
+.vdeck i:nth-child(3)::after{content:"";position:absolute;left:11px;top:5px;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent var(--ink)}
+/* History: a third tab on More to read, a second on More to watch. Three tabs have no icons, so they fit at 320 px. */
+.ltabs.t3 .tabs{gap:22px}
+/* Short screens: a lower cover, so Browse more stays above the bottom bar without scrolling. */
+@media (max-height:700px){.dsc{gap:6px;padding-top:10px}.dcov{aspect-ratio:1/.8}.dcov img{max-height:72%}.dcov img.ph{width:48%}.vcov .vth{width:76%;margin-top:14px}.dcard h4{font-size:23px;margin-top:4px}.dsc .dots{padding:6px 0 4px}}
+@media (max-width:350px){.dfoot{padding-left:16px}.dfoot .bm{height:52px;font-size:18px;gap:8px}.ltabs.t3 .tabs{gap:14px}}
+
+/* ───── TAI-108 round 2 · Library links as tiles (side panel: Library links → Tiles) ─────
+   The tabs behind More ideas and Browse more sit on the main screen as tiles. New chat, + and Saved keep a row below. */
+.lt{display:flex;gap:8px;padding:0 16px}
+.lt button{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 4px 9px;border:0;border-radius:20px;background:#FFFFFF;font:700 14.5px/1.15 Figtree,sans-serif;color:var(--ink);text-align:center}
+.lt .k{flex:none;width:38px;height:38px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.lt .n{position:absolute;top:8px;right:10px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--flame);color:#FFFFFF;font:700 11px/18px Figtree,sans-serif;text-align:center}
+.spk .acts.tl{padding:0}
+.lt2{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:4px 16px 0}
+.spk .lt2{padding:0 20px 2px;min-height:44px}
+.lt2 .mi-n{border:0;background:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 4px 0 8px;font:700 16px Figtree,sans-serif;color:var(--ink2);white-space:nowrap}
+.lt2 .rnd{width:48px;height:48px}
+.dsc.tl{padding-bottom:6px}
+@media (max-height:700px){.dsc.tl .dcov{aspect-ratio:1/.64}.dsc.tl .dcov>img{max-height:68%}.dsc.tl .dcov>img.ph{width:40%}.dsc.tl .vcov .vth{width:54%;margin-top:30px}}
+@media (max-width:350px){.lt{gap:6px;padding:0 12px}.lt button{font-size:13px;padding:8px 2px}.lt .k{width:34px;height:34px}.lt2 .rnd{width:44px;height:44px}.lt2 .mi-n{font-size:15px}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 21 · December 19</p>
+    <p class="sub">Lean prototype 23 · December 20</p>
     <h2>Motion</h2>
     <div class="seg" id="moSeg"><button data-a="motion" data-v="new" aria-pressed="true">New</button><button data-a="motion" data-v="slow" aria-pressed="false">Slow</button><button data-a="motion" data-v="off" aria-pressed="false">Off</button></div>
     <h2>Charles, Claire, Gabriel</h2>
@@ -1505,6 +1552,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
     <div class="seg" id="tchSeg"><button data-a="tchStyle" data-v="soft" aria-pressed="true">Soft</button><button data-a="tchStyle" data-v="white" aria-pressed="false">White</button><button data-a="tchStyle" data-v="plain" aria-pressed="false">Plain</button></div>
     <h2>More ideas button</h2>
     <div class="seg" id="idSeg"><button data-a="ideasStyle" data-v="page" aria-pressed="true">Page</button><button data-a="ideasStyle" data-v="menu" aria-pressed="false">Menu</button></div>
+    <h2>Library links</h2>
+    <div class="seg" id="llSeg"><button data-a="linksStyle" data-v="button" aria-pressed="true">One button</button><button data-a="linksStyle" data-v="tiles" aria-pressed="false">Tiles</button></div>
     <h2>Today’s card</h2>
     <div class="seg w2" id="tkSeg"><button data-a="todayKind" data-v="news" aria-pressed="true">News</button><button data-a="todayKind" data-v="born" aria-pressed="false">Born today</button><button data-a="todayKind" data-v="date" aria-pressed="false">Tradition</button><button data-a="todayKind" data-v="help" aria-pressed="false">Advice</button></div>
     <h2>Other card pills</h2>
@@ -1515,6 +1564,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
     <div class="seg" id="tspSeg"><button data-a="tspStyle" data-v="pale" aria-pressed="false">Pale yellow</button><button data-a="tspStyle" data-v="full" aria-pressed="true">Full yellow</button></div>
     <h2>Notes</h2>
     <ul>
+      <li>Library links: Tiles puts the library tabs on Speak, Read and Watch.</li>
+      <li>Cards: tap the first label to see where it comes from.</li>
+      <li>Speak labels open More ideas; Today opens Postcards.</li>
+      <li>Read and Watch labels open the Library, Made for you, or History.</li>
+      <li>History: a new tab in More to read and More to watch.</li>
+      <li>Browse more: a bold label with its own icon.</li>
       <li>Motion: Slow is quarter speed; Off is Prototype 18.</li>
       <li>Flashcards: swipe right for Good, left for Again.</li>
       <li>Carousels: drag, use arrow keys, or tap a dot.</li>
@@ -1535,7 +1590,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
       <li>Review: tap a count, then try Customize.</li>
       <li>More ideas: open a topic box for its starters.</li>
       <li>Postcards: past timely prompts, a text link under Starters.</li>
-      <li>Read: Browse more opens Library and Made for you.</li>
+      <li>Read: Browse more opens Library, Made for you and History.</li>
       <li>Read and Watch: a ring shows "% known" before the level.</li>
       <li>Board: one square per day, green when practiced.</li>
       <li>Teacher sparkle: ink on a full yellow disc, everywhere.</li>
@@ -1566,10 +1621,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
       <button data-a="jump" data-v="debate">Debate</button>
       <button data-a="jump" data-v="library">Reading library</button>
       <button data-a="jump" data-v="foryou">Made for you</button>
+      <button data-a="jump" data-v="histR">Reading history</button>
       <button data-a="jump" data-v="readfy">Text for you</button>
       <button data-a="jump" data-v="savedR">Saved</button>
       <button data-a="jump" data-v="watchTab">Watch</button>
       <button data-a="jump" data-v="vlibrary">More to watch</button>
+      <button data-a="jump" data-v="histW">Watch history</button>
       <button data-a="jump" data-v="savedW">Saved videos</button>
       <button data-a="jump" data-v="book">Book</button>
       <button data-a="jump" data-v="words">Words map</button>
@@ -1722,6 +1779,8 @@ const CH_BG={'Brut':'#F6C9CF','Easy French':'var(--river)','Easy Languages':'var
 const WATCH_SUGG = VIDEOS.filter(v=>v.prog||v.ch!=='Brut');
 /* Saved, as in V4: what you bookmarked, plus what you created or imported. */
 const SAVED = {read:['rats','book','tri'],watch:['XrnvTLHT_cs','pl:easy']};
+/* TAI-108 · History: what the learner has read or watched, newest first, with anything unfinished at the top. */
+const HIST = {read:['rats','sun','fy-market','clock','crois'],watch:['0ZrCXzUwrE4','XrnvTLHT_cs','2ZWCkHOOywA']};
 const MINE = {
   read:[
     {k:'hawaii',t:'Une journée de pluie à Hawaï',lvl:'A2',img:MEDIA['read-hawaii.webp'],bg:'#F7D8CB',full:true,from:'lucas',note:'Topic: a rainy vacation'},
@@ -1753,7 +1812,7 @@ const CARDS_RV = {
 CARDS_RV.mistakes[1] = {said:['J’ai ','allé',' à Lyon hier.'],fix:['Je ','suis allé',' à Lyon hier.'],why:'Aller uses être in the past: je suis allé.',src:'Your chat with Jeanne · Dec 9',t:'jeanne',when:'Dec 9'};
 
 const S = {motion:(location.hash.match(/motion=(new|slow|off)/)||[])[1]||'new',lk:'new',lkm:'raised',picker:'new',pv:'video',tch:'soft',rvOpen:null,srcKind:'all',src:null,pDay:12,wView:'map',wLvl:'A1',wSt:'all',chTab:'board',bSeg:'Today',libLvl:'A2',libOpen:{},pins:{charles:true},topicGrp:'Starters',topicT:'charles',topicLvl:1,tab:'speak',dRead:0,dWatch:0,speakTab:'chat',discTab:'read',rvTab:'cards',card:0,cardTeacher:{},pick:{words:true,recall:false,mistakes:true}};
-Object.assign(S,{libTab:'lib',libMenu:false,fyNew:1,ideas:'page'}); /* TAI-093 */
+Object.assign(S,{libTab:'lib',libMenu:false,fyNew:1,ideas:'page',links:'button'}); /* TAI-093 */
 Object.assign(S,{tkind:'news',pills:'white'}); /* TAI-094 */
 
 /* Icons */
@@ -1859,7 +1918,7 @@ function header(title, extra=''){
     <button class="rnd" data-a="settings" aria-label="Settings">${ic('set',20)}</button></div>`;
 }
 function tabs(list, cur, act, tail=''){
-  return `<div class="tabs" role="tablist">${list.map(([id,label,icon,n])=>`<button role="tab" aria-selected="${id===cur}" data-a="${act}" data-v="${id}">${ic(icon,18)}${label}${n?`<span class="n">${n}</span>`:''}</button>`).join('')}${tail}</div>`;
+  return `<div class="tabs" role="tablist">${list.map(([id,label,icon,n])=>`<button role="tab" aria-selected="${id===cur}" data-a="${act}" data-v="${id}">${icon?ic(icon,18):''}${label}${n?`<span class="n">${n}</span>`:''}</button>`).join('')}${tail}</div>`;
 }
 function bar(){
   const b=(id,label)=>`<button data-a="tab" data-v="${id}" ${S.tab===id?'aria-current="page"':''}><span class="ic">${ic(id,22)}</span>${label}</button>`;
@@ -1874,15 +1933,18 @@ function todayWin(c,tl){
   return TODAY_ART[c.tk]?`<div class="win" style="background:${c.bg}"><img class="tart" src="${TODAY_ART[c.tk]}" alt="">${tl}</div>`
     :`<div class="win" style="background:#333"><video class="mv" src="${c.video}" poster="${c.poster}" muted loop playsinline></video>${tl}</div>`;
 }
+/* TAI-108 · Where each kind of card comes from: [place, what the label says to a screen reader]. */
+const CSRC={Starter:['Starters','See all starters'],Roleplay:['Roleplays','See all roleplays'],Game:['Games & debates','See all games and debates'],Today:['postcards','See past daily prompts']};
 /* TAI-096 · same prompts and routes, with a full-width question and a reply row. */
 function speakCard(c,i){
   const t=T[cardTeacher(c)], starter=c.kind==='ask', role=c.kind==='rp', game=c.kind==='game';
-  const chips=(label,detail='',today=false)=>`<div class="tl"><span class="chip k${today?' y':''}">${today?ic('sun',16):''}${label}</span>${detail?`<span class="chip">${detail}</span>`:''}</div>`;
+  /* TAI-108: the first label says where the card comes from and opens that place; the second stays plain. */
+  const chips=(label,detail='',today=false)=>`<div class="tl"><button class="chip k src${today?' y':''}" data-a="cardSrc" data-v="${CSRC[label][0]}" aria-label="${label}. ${CSRC[label][1]}">${today?ic('sun',16):''}${label}${ic('right',13,3)}</button>${detail?`<span class="chip">${detail}</span>`:''}</div>`;
   let cls,win,bg=t.bg;
   if(starter){
     cls='port';
     bg={c1:'var(--river)',c3:'var(--wheatT)'}[c.id];
-    win=`<div class="win"><img class="topic-art ${c.id}" src="${{c1:MEDIA['speak-boot-mono.webp'],c3:MEDIA['speak-fork.webp']}[c.id]}" alt=""></div>`;
+    win=`<div class="win"><img class="topic-art ${c.id}" src="${{c1:MEDIA['speak-boot-mono.webp'],c3:MEDIA['speak-fork.webp']}[c.id]}" alt="">${chips('Starter')}</div>`;
   }else if(role){
     cls='scene';
     const r=RP.find(x=>x.k===c.rp);
@@ -1914,11 +1976,16 @@ function playCard(i){
   }));
 }
 const IDH=()=>S.ideas==='menu'?' aria-haspopup="dialog"':''; /* TAI-097 */
+/* TAI-108 round 2 · the library tabs as tiles: [where it goes, label, icon, tint, count]. A tile opens what the matching card label opens. */
+const LTILES={speak:[['Starters','Starters','bulb','var(--wheatT)'],['Roleplays','Roleplays','mask','var(--park)'],['Games & debates','Games &amp; debates','game','var(--lilac)']],
+  read:[['lib','Library','lib','var(--sand)'],['fy','Made for you','spark','var(--yellowT)',1],['hist','History','clock','var(--river)']],
+  watch:[['lib','Video library','vid','var(--sand)'],['hist','History','clock','var(--river)']]};
+const ltiles=s=>`<div class="lt">${LTILES[s].map(([v,l,i,bg,n])=>`<button data-a="cardSrc" data-v="${v}"><span class="k" style="background:${bg}">${ic(i,21)}</span>${l}${n&&S.fyNew?`<span class="n">${S.fyNew}</span>`:''}</button>`).join('')}</div>`;
 function speakChat(){
   return `<div class="spk">
     <div class="car" id="car">${CARDS.map(speakCard).join('')}</div>
     <div class="dots">${CARDS.map((_,i)=>`<i class="${i===S.card?'on':''}"></i>`).join('')}</div>
-    <div class="acts"><div class="mi"><button class="mi-b" data-a="topics"${IDH()}><span class="opdeck" aria-hidden="true"><i></i><i></i><i></i></span><b>More ideas</b></button><button class="mi-n" data-a="newChat">${ic('edit',19)}New chat</button></div>
+    ${S.links==='tiles'?`<div class="acts tl">${ltiles('speak')}<div class="lt2"><button class="mi-n" data-a="newChat">${ic('edit',19)}New chat</button></div>`:`<div class="acts"><div class="mi"><button class="mi-b" data-a="topics"${IDH()}><span class="opdeck" aria-hidden="true"><i></i><i></i><i></i></span><b>More ideas</b></button><button class="mi-n" data-a="newChat">${ic('edit',19)}New chat</button></div>`}
     </div></div>`;
 }
 function historyList(){
@@ -1931,18 +1998,23 @@ function renderSpeak(){
 }
 
 /* DISCOVER */
+/* TAI-108: the label on a Read or Watch card says where it comes from and opens that tab. Only Made for you is yellow. */
+const DSRC={lib:['From the library','pg','','Open the library'],fy:['Made for you','sugg','spark','See the texts made for you'],hist:['From your history','pg','','Open your history']};
+const dsrc=k=>{const [l,c,i,a]=DSRC[k];return `<button class="chip ${c} src" data-a="cardSrc" data-v="${k}" aria-label="${l}. ${a}">${i?ic(i,13):''}${l}${ic('right',13,3)}</button>`};
 function renderDiscover(){
   const r=S.discTab==='read';
   let h=header('Discover')+tabs([['read','Read','book'],['watch','Watch','vid']],S.discTab,'discTab');
   const i=r?S.dRead:S.dWatch, items=r?STORIES:WATCH_SUGG;
-  const card=r?(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov" style="background:${x.bg}">${x.page?`<span class="chip pg">Page ${x.page} of ${x.pages}</span>`:x.fresh?`<span class="chip sugg">${ic('spark',13)}Made for you</span>`:`<span class="chip sugg">${ic('spark',13)}Suggested</span>`}<img ${x.full?'class="ph" ':''}src="${x.img}" alt=""><span class="gopill">${ic('book',17,2.4)}${x.page?'Continue':'Read'}</span>${x.page?`<div class="cprog"><i style="width:${(x.page-.5)/x.pages*100}%"></i></div>`:''}</div>
+  const card=r?(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov" style="background:${x.bg}">${x.page?dsrc('hist'):x.fresh?dsrc('fy'):dsrc('lib')}<img ${x.full?'class="ph" ':''}src="${x.img}" alt=""><span class="gopill">${ic('book',17,2.4)}${x.page?'Continue':'Read'}</span>${x.page?`<div class="cprog"><i style="width:${(x.page-.5)/x.pages*100}%"></i></div>`:''}</div>
       <h4>${x.t}</h4><div class="dmeta">${kline(x)}</div></div>`
-    :(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov vcov" style="background:${CH_BG[x.ch]||'var(--sand)'}">${x.prog?`<span class="chip pg">${Math.round(x.prog*100)}% watched</span>`:`<span class="chip sugg">${ic('spark',13)}Suggested</span>`}<span class="vth"><img src="${YT(x.id)}" alt=""></span><span class="gopill">${ic('play',17)}${x.prog?'Continue':'Watch'}</span>${x.prog?`<div class="cprog"><i style="width:${x.prog*100}%"></i></div>`:''}</div>
+    :(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov vcov" style="background:${CH_BG[x.ch]||'var(--sand)'}">${x.prog?dsrc('hist'):dsrc('lib')}<span class="vth"><img src="${YT(x.id)}" alt=""></span><span class="gopill">${ic('play',17)}${x.prog?'Continue':'Watch'}</span>${x.prog?`<div class="cprog"><i style="width:${x.prog*100}%"></i></div>`:''}</div>
       <h4 class="vt">${x.t}</h4><div class="dmeta">${kline(x,{pre:x.ch})}</div></div>`;
-  h+=`<div class="body"><div class="dsc">
+  const tl=S.links==='tiles';
+  h+=`<div class="body"><div class="dsc${tl?' tl':''}">
     <div class="car dcar" id="dcar">${items.map(card).join('')}</div>
     <div class="dots">${items.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
-    <div class="dfoot"><button class="link" data-a="library">${ic('lib',22)}Browse more${ic('right',20,2.6)}</button><span class="sp"></span>
+    ${tl?ltiles(r?'read':'watch'):''}
+    <div class="${tl?'lt2':'dfoot'}">${tl?'':`<button class="bm" data-a="library"><span class="${r?'bkdeck':'vdeck'}" aria-hidden="true"><i></i><i></i><i></i></span><b>Browse more</b></button><span class="sp"></span>`}
       <button class="rnd" data-a="add" aria-label="${r?'Add a story':'Import a video'}">${ic('plus',22,2.4)}</button><button class="rnd" data-a="saved" aria-label="Saved">${ic('bm',20,2.2)}</button></div>
   </div></div>`;
   return h;
@@ -2194,7 +2266,7 @@ function render(){
   if(dcar){
     const rd=S.discTab==='read';
     wireCar(dcar,rd?S.dRead:S.dWatch,i=>{if(rd)S.dRead=i;else S.dWatch=i;});
-    dcar.querySelectorAll('.dcard').forEach(el=>el.addEventListener('click',()=>{if(rd)openRead(STORIES[+el.dataset.i].k);else watchPage(WATCH_SUGG[+el.dataset.i])}));
+    dcar.querySelectorAll('.dcard').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('[data-a]'))return;if(rd)openRead(STORIES[+el.dataset.i].k);else watchPage(WATCH_SUGG[+el.dataset.i])}));
   }
 }
 
@@ -2460,7 +2532,7 @@ function readerPage(k='rats'){
 /* TAI-093: stories and videos are graded by band, so the library menu lists bands with their names (no A1.1-style steps). */
 const LIB_LVLS=[['A1','Beginner'],['A2','Pre-intermediate'],['B1','Intermediate'],['B2','Upper intermediate'],['C1','Advanced']];
 function libraryPage(tab){S.libLvl='A2';S.libMenu=false;S.libOpen={};S.libTab=tab||'lib';const r=S.discTab==='read';
-  openPage(top(r?'More to read':'More to watch',`<button class="x" aria-label="Search" data-a="toast" data-v="Search">${ic('search',19)}</button>`)+(r?'<div class="ltabs" id="libTabs"></div>':'')+'<div class="ph-body" id="libBody"></div>');drawLib()}
+  openPage(top(r?'More to read':'More to watch',`<button class="x" aria-label="Search" data-a="toast" data-v="Search">${ic('search',19)}</button>`)+`<div class="ltabs${r?' t3':''}" id="libTabs"></div>`+'<div class="ph-body" id="libBody"></div>');drawLib()}
 const isSaved=(m,k)=>SAVED[m].includes(k);
 const bmBtn=(m,k,cls='x')=>`<button class="${cls}" data-a="saveTog" data-v="${m}|${k}" aria-pressed="${isSaved(m,k)}" aria-label="${isSaved(m,k)?'Remove from Saved':'Save'}">${ic('bm',18,2.2)}</button>`;
 const ORG={lib:['Library','lib'],imp:['Imported','import']};
@@ -2468,7 +2540,7 @@ const ORG={lib:['Library','lib'],imp:['Imported','import']};
 const libRow=(x,o)=>{
   const tail=o?'':ic('right',18,2.4);
   if(x.kind==='pl'||x.kind==='vid'){
-    const meta=o?`<span class="sln"><span class="slb">${ic(ORG[o.org][1],15,2.2)}${ORG[o.org][0]}</span><span class="lvl">${x.lvl}</span><span class="sdt">${o.det} · ${kwOf(x)}% known</span></span>`:kline(x,{pre:x.ch,det:x.kind==='pl'?'Playlist · '+x.ids.length+' videos':''});
+    const meta=o&&o.org?`<span class="sln"><span class="slb">${ic(ORG[o.org][1],15,2.2)}${ORG[o.org][0]}</span><span class="lvl">${x.lvl}</span><span class="sdt">${o.det} · ${kwOf(x)}% known</span></span>`:kline(x,{pre:x.ch,det:o&&o.det||(x.kind==='pl'?'Playlist · '+x.ids.length+' videos':'')});
     return x.kind==='pl'?`<button class="lrow" data-a="openPl" data-v="${x.k}"><span class="lc stack"><img src="${YT(x.ids[0])}" alt=""></span><span class="m"><b>${x.t}</b>${meta}</span>${tail}</button>`
       :`<button class="lrow" data-a="${x.id?'watchId':'toast'}" data-v="${x.id||'Opens “'+x.t+'”'}"><span class="lc wide"><img src="${x.id?YT(x.id):x.img}" alt=""></span><span class="m"><b>${x.t}</b>${meta}</span></button>`;
   }
@@ -2483,8 +2555,13 @@ function drawLib(){
   const b=document.getElementById('libBody');if(!b)return;const r=S.discTab==='read';
   /* Browse more has two tabs: the Teacher AI library, and the texts made for you. */
   const tb=document.getElementById('libTabs');
-  if(tb){if(S.libTab==='fy')S.fyNew=0;tb.innerHTML=tabs([['lib','Library','lib'],['fy','Made for you','spark',S.fyNew]],S.libTab,'libTab')}
-  if(tb&&S.libTab==='fy'){
+  if(tb){if(S.libTab==='fy')S.fyNew=0;tb.innerHTML=tabs(r?[['lib','Library'],['fy','Made for you','',S.fyNew],['hist','History']]:[['lib','Video library','vid'],['hist','History','clock']],S.libTab,'libTab')}
+  /* TAI-108 · History: the same rows, no level menu. Unfinished rows show how far the learner got. */
+  if(S.libTab==='hist'){
+    const rows=r?HIST.read.map(readItem).map(x=>libRow(x,x.page?{}:{det:x.total?`${x.done} of ${x.total} ${x.kind==='book'?'chapters':'stories'} read`:'Finished'}))
+      :HIST.watch.map(id=>VIDEOS.find(v=>v.id===id)).map(v=>libRow({...v,kind:'vid'},{det:v.prog?Math.round(v.prog*100)+'% watched':'Finished'}));
+    b.innerHTML=`<p class="fyi">${r?'What you’ve read, newest first. Unfinished stories stay on top.':'What you’ve watched, newest first. Unfinished videos stay on top.'}</p>${rows.join('')}`;return}
+  if(r&&S.libTab==='fy'){
     b.innerHTML=`<p class="fyi">Short texts Lucas writes from your chats and your words.</p>${fyList().map(x=>libRow(x,{why:x.note})).join('')}
     <button class="sadd" data-a="fyAsk"><span class="tile">${ic('plus',20,2.4)}</span>Ask Lucas to write one</button>`;return}
   const pool=r?LIB.map(x=>({...x,grp:x.kind==='short'?'short':'cb'})):[...PLAYLISTS.map(p=>({...p,kind:'pl',grp:'pl'})),...VIDEOS.map(v=>({...v,kind:'vid',grp:'vid'}))];
@@ -2656,9 +2733,9 @@ function drawTopics(menu){
   }
   b.innerHTML=h;
 }
-function postcardsPage(){
+function postcardsPage(fromCard){
   let when='';
-  openPage(`<div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="ph-top"><button class="x" data-a="backIdeas" aria-label="Back to More ideas">${ic('back',20,2.4)}</button><h2>Postcards</h2></div>
+  openPage(`<div class="status"><span>9:41</span><span>●●● ▮</span></div><div class="ph-top"><button class="x" data-a="${fromCard?'back':'backIdeas'}" aria-label="${fromCard?'Back':'Back to More ideas'}">${ic('back',20,2.4)}</button><h2>Postcards</h2></div>
   <div class="ph-body"><p class="pci">A photo or a video from someone you talk to, with a question for you.</p>${POSTCARDS.map(c=>{const t=T[cardTeacher(c)],hd=c.when!==when?`<h3 class="pch">${when=c.when}</h3>`:'';
     return hd+`<button class="pcd" data-a="postcard" data-v="${c.id}"><span class="pcm"><img src="${c.poster||c.img}" alt=""><span class="tl"><span class="chip date">${c.date}</span><span class="chip">${c.place}</span></span>${c.video?`<i class="pcv">${ic('play',15)}</i>`:''}</span><img class="rpa" src="${t.av}" alt="${t.name}"><span class="m"><b lang="fr">${c.fr}</b><small>${c.en}</small>${c.done?`<em>${ic('chk',14,3)}Answered</em>`:''}</span></button>`}).join('')}</div>`);
 }
@@ -2971,6 +3048,8 @@ function onAct(e){
     case 'joinFree': closePage();S.tab='challenge';S.chTab='today';render();toast('You joined the challenge');break;
     case 'topicGrp': S.topicGrp=v;drawTopics();break;
     case 'postcards': postcardsPage();break;
+    /* TAI-108: a card's first label opens where the card comes from. Back returns to the same card. */
+    case 'cardSrc': if(v==='postcards')postcardsPage(true);else if(DSRC[v])libraryPage(v);else{S.topicGrp=v;topicsPage()}break;
     case 'postcard': openCardChat(POSTCARDS.find(c=>c.id===v));break;
     case 'topicOpen':{S.topicOpen=S.topicOpen===v?null:v;drawTopics();const b=document.getElementById('topBody'),s=b.querySelector('.tsec.open');
       if(s){const rb=b.getBoundingClientRect(),rs=s.getBoundingClientRect(),z=rb.height/b.offsetHeight||1,over=(rs.bottom-rb.bottom)/z+14;if(over>0)b.scrollTo({top:b.scrollTop+Math.min(over,(rs.top-rb.top)/z-8),behavior:'smooth'})}break}
@@ -2989,6 +3068,7 @@ function onAct(e){
     case 'startGame':{const x=GAMES.find(g=>g.k===v);closeSheet();chatPage(x.who,`<span class="daymark">Game · ${x.t}</span>`+bubble(x.fr,x.en),{reply:x.k});break}
     case 'tchStyle': S.tch=v==='next'?{soft:'white',white:'plain',plain:'soft'}[S.tch]:v;syncSegs();closeSheet();render();break;
     case 'todayKind': S.tkind=v;CARDS[0]=TODAYS[v];syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
+    case 'linksStyle': S.links=v;syncSegs();closeSheet();closePage(true);if(S.tab!=='discover'){S.tab='speak';S.speakTab='chat'}render();break; /* TAI-108 round 2 */
     case 'pillStyle': S.pills=v;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';render();break;
     case 'answerCard': openCardChat(CARDS[+v]);break;
     case 'opStart': closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();openCardChat(CARDS[0]);break;
@@ -3059,7 +3139,7 @@ function ideaGo(v){
   S.topicGrp={starters:'Starters',roleplay:'Roleplays',games:'Games & debates'}[v];topicsPage();
 }
 const MOL={new:'New',slow:'Slow',off:'Off'};
-function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
+function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['llSeg',S.links],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
 function mix(){
   const D={words:CARDS_RV.words.map(c=>({...c,type:'word'})),recall:CARDS_RV.recall.map(c=>({...c,type:'recall'})),mistakes:CARDS_RV.mistakes.map(c=>({...c,type:'mistake'}))};
   const pk=rvPicked(), L=[];for(let i=0;i<3;i++)pk.forEach(k=>{if(D[k][i])L.push(D[k][i])});return L;
@@ -3083,6 +3163,8 @@ function jump(v){
   else if(v==='savedW'){S.discTab='watch';go('discover');savedPage()}
   else if(v==='book'){S.discTab='read';go('discover');bookPage(LIB.find(x=>x.k==='book'))}
   else if(v==='foryou'){S.discTab='read';go('discover');libraryPage('fy')}
+  else if(v==='histR'){S.discTab='read';go('discover');libraryPage('hist')}
+  else if(v==='histW'){S.discTab='watch';go('discover');libraryPage('hist')}
   else if(v==='readfy'){S.discTab='read';go('discover');readerPage('fy-snow')}
   else if(v==='bytopic'){S.rvTab='words';S.wView='topic';go('review')}
   else if(v==='words'){S.rvTab='words';S.wView='map';go('review')}
