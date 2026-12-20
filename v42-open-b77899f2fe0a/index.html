@@ -1474,12 +1474,17 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 @media (max-width:350px){.op-h h3{font-size:24px}}
 /* ---------- TAI-107 · full screen on phones ---------- */
 /* The launch button sits on the blurred area above Lucas's opening sheet, phones only. */
-.fsq{display:none}
+.fsq,.lnq{display:none}
 @media (max-width:760px){
   .fsq{position:absolute;z-index:61;top:calc(12px + env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#FFFFFF;font:650 15px Figtree,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s}
   .scrim.on.focus~.fsq{opacity:1;visibility:visible}
   .fsq[hidden]{display:none}
-  .scrim.on.focus~.sheet:has(~.fsq:not([hidden])){max-height:calc(100% - 66px - env(safe-area-inset-top))}
+  .lnq{position:absolute;z-index:61;top:calc(12px + env(safe-area-inset-top));left:14px;display:flex;height:44px;border-radius:999px;background:rgba(255,255,255,.16);opacity:0;visibility:hidden;transition:opacity .2s}
+  .scrim.on.focus~.lnq{opacity:1;visibility:visible}
+  .lnq button{position:relative;z-index:0;height:44px;padding:0 15px;border:0;background:none;color:#FFFFFF;font:650 15px Figtree,sans-serif;white-space:nowrap}
+  .lnq button[aria-pressed="true"]{color:var(--ink)}
+  .lnq button[aria-pressed="true"]::before{content:'';position:absolute;z-index:-1;inset:4px;border-radius:999px;background:#FFFFFF}
+  .scrim.on.focus~.sheet{max-height:calc(100% - 66px - env(safe-area-inset-top))}
   /* Full screen and Home Screen: keep clear of the camera and the home bar. Both are 0 in a normal browser tab. */
   .app::before,.page::before{content:'';flex:none;height:env(safe-area-inset-top)}
   .page.chat::before{background:var(--card)}
@@ -1548,13 +1553,15 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 .foot.go .rgo{flex:none;width:100%;height:54px;gap:10px;font-size:17px}
 @media (max-width:350px){.fhd2:has(.rcz){padding-left:16px;padding-right:16px}.fhd2:has(.rcz) .tt b{padding-right:104px;font-size:18px}.sset{left:16px}.rcz{right:16px;padding:0 10px;gap:5px;font-size:13.5px}.fc.y .foot.go{padding:0 16px 16px}.foot.go .rgo{height:50px}}
 @media (max-height:600px){.fhd2:has(.rcz){padding-top:18px}.rcz{top:18px}.fhd2:has(.rcz) .tt small{margin-top:-2px}.rv .fc .face{padding:4px 18px;gap:4px}.rv .fc .big{font-size:23px}.rv .fc .hint{font-size:15px}.fc.y .foot.go{padding-bottom:14px}.foot.go .rgo{height:46px}}
+/* TAI-111 */
+@media (max-width:350px){.fsq{right:10px;padding:0 11px;gap:6px;font-size:14px}.lnq{left:10px}.lnq button{padding:0 12px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 24 · December 20</p>
+    <p class="sub">Lean prototype 25 · December 20</p>
     <h2>Motion</h2>
     <div class="seg" id="moSeg"><button data-a="motion" data-v="new" aria-pressed="true">New</button><button data-a="motion" data-v="slow" aria-pressed="false">Slow</button><button data-a="motion" data-v="off" aria-pressed="false">Off</button></div>
     <h2>Charles, Claire, Gabriel</h2>
@@ -1575,6 +1582,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
     <div class="seg" id="tspSeg"><button data-a="tspStyle" data-v="pale" aria-pressed="false">Pale yellow</button><button data-a="tspStyle" data-v="full" aria-pressed="true">Full yellow</button></div>
     <h2>Notes</h2>
     <ul>
+      <li>Phones: choose One button or Tiles on the opening screen.</li>
       <li>Library links: Tiles puts the library tabs on Speak, Read and Watch.</li>
       <li>Cards: tap the first label to see where it comes from.</li>
       <li>Speak labels open More ideas; Today opens Postcards.</li>
@@ -1883,7 +1891,7 @@ const SPK2 = '<svg viewBox="8 4 28 28" aria-hidden="true"><path fill="#171910" d
 const wave = n => '<span class="wave">'+Array.from({length:n},(_,i)=>`<i style="height:${6+Math.round(Math.abs(Math.sin(i*1.7))*16)}px"></i>`).join('')+'</span>';
 
 const phone = document.getElementById('phone');
-phone.innerHTML = `<div class="app" id="app"></div><div class="scrim" id="scrim" data-a="closeSheet"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div><button class="fsq" id="fsq" data-a="fullscreen" data-v="launch"></button><div class="toast" id="toast"></div>`;
+phone.innerHTML = `<div class="app" id="app"></div><div class="scrim" id="scrim" data-a="closeSheet"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div><div class="lnq" id="lnq" role="group" aria-label="Speak, Read and Watch layout"><button data-a="launchLinks" data-v="button">One button</button><button data-a="launchLinks" data-v="tiles">Tiles</button></div><button class="fsq" id="fsq" data-a="fullscreen" data-v="launch"></button><div class="toast" id="toast"></div>`;
 const app = document.getElementById('app');
 const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
 
@@ -3080,6 +3088,7 @@ function onAct(e){
     case 'startGame':{const x=GAMES.find(g=>g.k===v);closeSheet();chatPage(x.who,`<span class="daymark">Game · ${x.t}</span>`+bubble(x.fr,x.en),{reply:x.k});break}
     case 'tchStyle': S.tch=v==='next'?{soft:'white',white:'plain',plain:'soft'}[S.tch]:v;syncSegs();closeSheet();render();break;
     case 'todayKind': S.tkind=v;CARDS[0]=TODAYS[v];syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
+    case 'launchLinks': S.links=v;syncSegs();render();break; /* TAI-111: the opening sheet stays open */
     case 'linksStyle': S.links=v;syncSegs();closeSheet();closePage(true);if(S.tab!=='discover'){S.tab='speak';S.speakTab='chat'}render();break; /* TAI-108 round 2 */
     case 'pillStyle': S.pills=v;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';render();break;
     case 'answerCard': openCardChat(CARDS[+v]);break;
@@ -3151,7 +3160,7 @@ function ideaGo(v){
   S.topicGrp={starters:'Starters',roleplay:'Roleplays',games:'Games & debates'}[v];topicsPage();
 }
 const MOL={new:'New',slow:'Slow',off:'Off'};
-function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['llSeg',S.links],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
+function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['llSeg',S.links],['lnq',S.links],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
 function mix(){
   const D={words:CARDS_RV.words.map(c=>({...c,type:'word'})),recall:CARDS_RV.recall.map(c=>({...c,type:'recall'})),mistakes:CARDS_RV.mistakes.map(c=>({...c,type:'mistake'}))};
   const pk=rvPicked(), L=[];for(let i=0;i<3;i++)pk.forEach(k=>{if(D[k][i])L.push(D[k][i])});return L;
@@ -3208,7 +3217,7 @@ async function toggleFs(launch){
   <button class="btn wide" data-a="${launch?'fsBack':'closeSheet'}">Got it</button></div>`);
 }
 function syncFs(){const b=document.getElementById('fsq'),r=document.querySelector('#fsRow small');b.innerHTML=ic('fsIn',18,2.4)+'Full screen';b.hidden=fsOn()||fsInstalled();if(r)r.textContent=fsOn()?'On':'Off'}
-document.addEventListener('fullscreenchange',syncFs);syncFs();
+document.addEventListener('fullscreenchange',syncFs);syncFs();syncSegs();
 
 /* Fit the phone on desktop */
 function fit(){const w=document.getElementById('wrap');if(innerWidth<=760){w.style.transform='';w.style.margin='';return}const s=Math.min(1,(innerHeight-40)/844);w.style.transform=`scale(${s})`;w.style.margin=`${-(844*(1-s))/2}px ${-(390*(1-s))/2}px`}
