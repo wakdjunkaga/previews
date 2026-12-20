@@ -1537,13 +1537,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 .dsc.tl{padding-bottom:6px}
 @media (max-height:700px){.dsc.tl .dcov{aspect-ratio:1/.64}.dsc.tl .dcov>img{max-height:68%}.dsc.tl .dcov>img.ph{width:40%}.dsc.tl .vcov .vth{width:54%;margin-top:30px}}
 @media (max-width:350px){.lt{gap:6px;padding:0 12px}.lt button{font-size:13px;padding:8px 2px}.lt .k{width:34px;height:34px}.lt2 .rnd{width:44px;height:44px}.lt2 .mi-n{font-size:15px}}
+/* TAI-110 · Flashcards home: Customize at the top right of the card, one full-width Start review */
+.fhd2:has(.rcz){position:relative;padding-top:24px}
+.fhd2:has(.rcz) .tt{flex:1}
+.fhd2:has(.rcz) .tt b{line-height:36px;padding-right:122px;white-space:nowrap}
+.fhd2:has(.rcz) .tt small{margin-top:3px}
+.rcz{position:absolute;right:20px;top:24px;height:36px;padding:0 13px 0 12px;gap:6px;font-size:14.5px;background:rgba(255,255,255,.7)}
+.rcz::after{content:'';position:absolute;inset:-5px}
+.fc.y .foot.go{padding:0 20px 20px}
+.foot.go .rgo{flex:none;width:100%;height:54px;gap:10px;font-size:17px}
+@media (max-width:350px){.fhd2:has(.rcz){padding-left:16px;padding-right:16px}.fhd2:has(.rcz) .tt b{padding-right:104px;font-size:18px}.sset{left:16px}.rcz{right:16px;padding:0 10px;gap:5px;font-size:13.5px}.fc.y .foot.go{padding:0 16px 16px}.foot.go .rgo{height:50px}}
+@media (max-height:600px){.fhd2:has(.rcz){padding-top:18px}.rcz{top:18px}.fhd2:has(.rcz) .tt small{margin-top:-2px}.rv .fc .face{padding:4px 18px;gap:4px}.rv .fc .big{font-size:23px}.rv .fc .hint{font-size:15px}.fc.y .foot.go{padding-bottom:14px}.foot.go .rgo{height:46px}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 23 · December 20</p>
+    <p class="sub">Lean prototype 24 · December 20</p>
     <h2>Motion</h2>
     <div class="seg" id="moSeg"><button data-a="motion" data-v="new" aria-pressed="true">New</button><button data-a="motion" data-v="slow" aria-pressed="false">Slow</button><button data-a="motion" data-v="off" aria-pressed="false">Off</button></div>
     <h2>Charles, Claire, Gabriel</h2>
@@ -1578,7 +1589,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
       <li>Ask Lucas: spoken and typed questions show a sample answer.</li>
       <li>Speak: More ideas is the card stack, no pill.</li>
       <li>Opening: Something else and Ask Lucas share one row.</li>
-      <li>Review: Review and Customize sit inside the flashcard.</li>
+      <li>Review: Customize at the top of the card; one Start review button.</li>
       <li>Opening: same picture as today’s card.</li>
       <li>Opening: blurred backdrop at launch only, not What next?</li>
       <li>Speak: today’s card comes first, in four kinds.</li>
@@ -2053,8 +2064,9 @@ function setSize(){const a=rvAvail();return rvPicked().reduce((n,k)=>n+a[RTYPE[k
 function stageStrip(cur,cnt,pulse,sess){
   return `<div class="cnt${sess?' in':''}">${STG.map(([l,c],i)=>`<button class="${i===cur?'on':''}${i===pulse?' pulse':''}" data-a="stage" data-v="${i}" aria-expanded="${S.rvOpen===i}"><i style="background:${c}"></i><b>${cnt[i]}</b><span>${l}</span></button>`).join('')}</div>${S.rvOpen!==null?`<p class="cx">${STG[S.rvOpen][2]}</p>`:''}`;
 }
+const ARR='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17M14 5.5l6.5 6.5-6.5 6.5"/></svg>';
 function reviewDeck(){
-  const pk=rvPicked(), own=rvOwn(), n=setSize(), first=pk[0]||'words', [ttl,sub,ask]=RTYPE[first], col=RCOL[first];
+  const pk=rvPicked(), own=rvOwn(), n=setSize(), first=pk[0]||'words', [ttl,sub]=RTYPE[first], col=RCOL[first];
   const st1=pk[1]?RCOL[pk[1]][1]:col[1], st2=pk[2]?RCOL[pk[2]][1]:pk[1]?RCOL[pk[1]][2]:col[2];
   const rest=pk.slice(1).map(k=>({recall:'recall',mistakes:'mistakes'}[k]));
   const from=S.srcKind==='all'?'':S.src?'“'+SRC.find(s=>s.k===S.src).t+'”':{read:'your stories',watch:'your videos',chat:'your chats'}[S.srcKind];
@@ -2063,8 +2075,8 @@ function reviewDeck(){
     mistakes:`<div class="big">Je vais <s>au gare</s>.</div>`}[first];
   return `<div class="deck y" data-a="startSet"><div class="st2" style="background:${st2}"></div><div class="st1" style="background:${st1}"></div>
     <div class="fc y" style="background:${col[0]}"><span class="sset">${own?'Your set':ic('spark',14)+'Suggested set'}</span>
-      <div class="fhd2"><span class="tt"><b>${ttl}</b><small>${sub}${rest.length?' · plus '+rest.join(' and '):''}</small>${from?`<small class="from">From ${from}</small>`:''}</span></div>
-      <div class="face">${ex}</div><div class="foot go">${ask}<div class="rgo-row"><button class="rgo" data-a="startSet"${n?'':' disabled'}>${n?ic('flip',19,2.2)+'Review':'Nothing to review'}</button><button class="rcz" data-a="cust">Customize${ic('down',17,2.4)}</button></div></div></div></div>`;
+      <div class="fhd2"><span class="tt"><b>${ttl}</b><small>${sub}${rest.length?' · plus '+rest.join(' and '):''}</small>${from&&!(first==='mistakes'&&S.srcKind==='chat'&&!S.src)?`<small class="from">From ${from}</small>`:''}</span><button class="rcz" data-a="cust">${ic('edit',16,2.2)}Customize</button></div>
+      <div class="face">${ex}</div><div class="foot go"><button class="rgo" data-a="startSet"${n?'':' disabled'}>${n?'Start review'+ARR:'Nothing to review'}</button></div></div></div>`;
 }
 const LVW={A1:[500,431,52,3,14],A2:[1000,300,110,12,578],B1:[2000,120,90,5,1785],B2:[4000,40,30,0,3930],C1:[8000,10,8,0,7982]};
 const SCOL={a:'var(--pine)',p:'var(--seine)',n:'var(--wheat)',x:'#DDDCD8'};
