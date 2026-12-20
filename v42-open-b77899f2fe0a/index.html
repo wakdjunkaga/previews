@@ -1555,13 +1555,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 @media (max-height:600px){.fhd2:has(.rcz){padding-top:18px}.rcz{top:18px}.fhd2:has(.rcz) .tt small{margin-top:-2px}.rv .fc .face{padding:4px 18px;gap:4px}.rv .fc .big{font-size:23px}.rv .fc .hint{font-size:15px}.fc.y .foot.go{padding-bottom:14px}.foot.go .rgo{height:46px}}
 /* TAI-111 */
 @media (max-width:350px){.fsq{right:10px;padding:0 11px;gap:6px;font-size:14px}.lnq{left:10px}.lnq button{padding:0 12px;font-size:14px}}
+/* TAI-112 */
+.glb .lr{min-height:54px}
+.glb .link.sm svg{transition:transform .2s}.glb .link.sm[aria-expanded="true"] svg{transform:rotate(180deg)}
+.kln .kw{white-space:nowrap}
+.sln .sdt:has(>span){display:flex;flex-wrap:wrap;margin-left:-11px;clip-path:inset(0 0 0 11px)}
+.srow .lrow .sln{align-self:stretch;width:100%}
+.lrow .sln .sdt:has(>span){flex:0 0 calc(100% + 11px)}
+.sdt>span{position:relative;padding-left:11px}
+.sdt>span+span{white-space:nowrap}.sdt>span+span::before{content:'·';position:absolute;left:3.5px}
+.bt .blv{display:flex;align-items:center;gap:6px;margin-top:4px}.bt .blv .lvl{font-size:11.5px;padding:2px 8px}
+@media (max-width:350px){.srow .lrow{gap:10px}}
 </style>
 </head>
 <body>
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 25 · December 20</p>
+    <p class="sub">Lean prototype 26 · December 20</p>
     <h2>Motion</h2>
     <div class="seg" id="moSeg"><button data-a="motion" data-v="new" aria-pressed="true">New</button><button data-a="motion" data-v="slow" aria-pressed="false">Slow</button><button data-a="motion" data-v="off" aria-pressed="false">Off</button></div>
     <h2>Charles, Claire, Gabriel</h2>
@@ -1610,7 +1621,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
       <li>More ideas: open a topic box for its starters.</li>
       <li>Postcards: past timely prompts, a text link under Starters.</li>
       <li>Read: Browse more opens Library, Made for you and History.</li>
-      <li>Read and Watch: a ring shows "% known" before the level.</li>
+      <li>Read and Watch cards say “% known”; the libraries, “% words known.”</li>
+      <li>Your goals: the full leaderboard opens in place.</li>
       <li>Board: one square per day, green when practiced.</li>
       <li>Teacher sparkle: ink on a full yellow disc, everywhere.</li>
       <li>Words by topic: Ask Lucas what to focus on.</li>
@@ -1777,8 +1789,10 @@ const slab = x => {const s=srcKind(x);return s==='t'?`<span class="slb t"><img s
 /* TAI-098 · Known words: one quiet line on Read and Watch. "92% known" before the level; a video's channel comes first.
    kw = share of the item's words the learner knows (Passive or Active). Side panel: tiny ring (default), text or short bar. */
 const kwOf = x => x.kw||(x.id&&(VIDEOS.find(v=>v.id===x.id)||{}).kw)||(x.from==='lucas'?95:x.from==='imp'?81:88);
-const kw = x => {const n=kwOf(x);return `<span class="kw" aria-label="${n}% of the words known"><svg class="kwr" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="6" pathLength="100" stroke-dasharray="${n} 100" transform="rotate(-90 8 8)"/></svg><span class="kwb" aria-hidden="true"><i style="width:${n}%"></i></span>${n}% known</span>`};
-const kline = (x,o={}) => `<span class="sln kln">${o.pre?`<span class="kpre">${o.pre}</span><span class="ksep" aria-hidden="true">·</span>`:''}${kw(x)}<span class="lvl">${x.lvl}</span>${o.det?`<span class="sdt">${o.det}</span>`:''}</span>`;
+const kw = (x,short) => {const n=kwOf(x);return `<span class="kw" aria-label="${n}% of the words known"><svg class="kwr" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="6" pathLength="100" stroke-dasharray="${n} 100" transform="rotate(-90 8 8)"/></svg><span class="kwb" aria-hidden="true"><i style="width:${n}%"></i></span>${n}%${short?'':' words'} known</span>`};
+/* TAI-112: in Saved, a detail and the known words; the dot goes away when they take two lines. */
+const kdet=(d,x)=>(d?`<span>${d}</span>`:'')+`<span>${kwOf(x)}% words known</span>`;
+const kline = (x,o={}) => `<span class="sln kln">${o.pre?`<span class="kpre">${o.pre}</span><span class="ksep" aria-hidden="true">·</span>`:''}${kw(x,o.short)}<span class="lvl">${x.lvl}</span>${o.det?`<span class="sdt">${o.det}</span>`:''}</span>`;
 const sline = (x,det='') => `<span class="sln">${slab(x)}<span class="lvl">${x.lvl}</span>${det?`<span class="sdt">${det}</span>`:''}</span>`;
 const PLAYLISTS = [
   {k:'brut',kw:81,t:'Paris, behind the scenes',ch:'Brut',lvl:'A2',ids:['XrnvTLHT_cs','2ZWCkHOOywA','0ZrCXzUwrE4']},
@@ -1995,11 +2009,11 @@ function playCard(i){
   }));
 }
 const IDH=()=>S.ideas==='menu'?' aria-haspopup="dialog"':''; /* TAI-097 */
-/* TAI-108 round 2 · the library tabs as tiles: [where it goes, label, icon, tint, count]. A tile opens what the matching card label opens. */
-const LTILES={speak:[['Starters','Starters','bulb','var(--wheatT)'],['Roleplays','Roleplays','mask','var(--park)'],['Games & debates','Games &amp; debates','game','var(--lilac)']],
-  read:[['lib','Library','lib','var(--sand)'],['fy','Made for you','spark','var(--yellowT)',1],['hist','History','clock','var(--river)']],
+/* TAI-108 round 2 · the library tabs as tiles: [where it goes, label, icon, tint]. A tile opens what the matching card label opens. */
+const LTILES={speak:[['Starters','Conversation starters','bulb','var(--wheatT)'],['Roleplays','Roleplays','mask','var(--park)'],['Games & debates','Games &amp; debates','game','var(--lilac)']],
+  read:[['lib','Library','lib','var(--sand)'],['fy','Made for you','spark','var(--yellowT)'],['hist','History','clock','var(--river)']],
   watch:[['lib','Video library','vid','var(--sand)'],['hist','History','clock','var(--river)']]};
-const ltiles=s=>`<div class="lt">${LTILES[s].map(([v,l,i,bg,n])=>`<button data-a="cardSrc" data-v="${v}"><span class="k" style="background:${bg}">${ic(i,21)}</span>${l}${n&&S.fyNew?`<span class="n">${S.fyNew}</span>`:''}</button>`).join('')}</div>`;
+const ltiles=s=>`<div class="lt">${LTILES[s].map(([v,l,i,bg])=>`<button data-a="cardSrc" data-v="${v}"><span class="k" style="background:${bg}">${ic(i,21)}</span>${l}</button>`).join('')}</div>`;
 function speakChat(){
   return `<div class="spk">
     <div class="car" id="car">${CARDS.map(speakCard).join('')}</div>
@@ -2025,9 +2039,9 @@ function renderDiscover(){
   let h=header('Discover')+tabs([['read','Read','book'],['watch','Watch','vid']],S.discTab,'discTab');
   const i=r?S.dRead:S.dWatch, items=r?STORIES:WATCH_SUGG;
   const card=r?(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov" style="background:${x.bg}">${x.page?dsrc('hist'):x.fresh?dsrc('fy'):dsrc('lib')}<img ${x.full?'class="ph" ':''}src="${x.img}" alt=""><span class="gopill">${ic('book',17,2.4)}${x.page?'Continue':'Read'}</span>${x.page?`<div class="cprog"><i style="width:${(x.page-.5)/x.pages*100}%"></i></div>`:''}</div>
-      <h4>${x.t}</h4><div class="dmeta">${kline(x)}</div></div>`
+      <h4>${x.t}</h4><div class="dmeta">${kline(x,{short:1})}</div></div>`
     :(x,k)=>`<div class="dcard" data-i="${k}"><div class="dcov vcov" style="background:${CH_BG[x.ch]||'var(--sand)'}">${x.prog?dsrc('hist'):dsrc('lib')}<span class="vth"><img src="${YT(x.id)}" alt=""></span><span class="gopill">${ic('play',17)}${x.prog?'Continue':'Watch'}</span>${x.prog?`<div class="cprog"><i style="width:${x.prog*100}%"></i></div>`:''}</div>
-      <h4 class="vt">${x.t}</h4><div class="dmeta">${kline(x,{pre:x.ch})}</div></div>`;
+      <h4 class="vt">${x.t}</h4><div class="dmeta">${kline(x,{pre:x.ch,short:1})}</div></div>`;
   const tl=S.links==='tiles';
   h+=`<div class="body"><div class="dsc${tl?' tl':''}">
     <div class="car dcar" id="dcar">${items.map(card).join('')}</div>
@@ -2223,12 +2237,12 @@ const say=html=>`<div class="say"><img src="${LUCAS}" alt="Lucas"><p>${html} <bu
 const LADDER=[['A1',500],['A1.1',625],['A1.2',750],['A1.3',875],['A2',1000],['A2.1',1200],['A2.2',1400],['A2.3',1600],['A2.4',1800],['B1',2000]];
 const BANDS=[['B1','Intermediate',2000],['B2','Upper intermediate',3500],['C1','Advanced',6000]];
 const GW=702, fmt=n=>n.toLocaleString('en-US');
-function goalsPage(){S.gMore=false;openPage(top('Your goals')+'<div class="ph-body gp" id="gpBody"></div>');drawGoals();fillOnce(document.getElementById('gpBody'),'goals')}
+function goalsPage(){S.gMore=S.lbAll=false;openPage(top('Your goals')+'<div class="ph-body gp" id="gpBody"></div>');drawGoals();fillOnce(document.getElementById('gpBody'),'goals')}
 function drawGoals(){
   const b=document.getElementById('gpBody');if(!b)return;
   const cur=LADDER.filter(([,x])=>x<=GW).pop(), nx=LADDER.find(([,x])=>x>GW), part=(GW-cur[1])/(nx[1]-cur[1]);
   const st=LADDER.slice(1,5), you=(st.findIndex(([c])=>c===cur[0])+part)*100/3;
-  const lb=[...LB].sort((x,y)=>y[2]-x[2]), me=lb.findIndex(r=>r[0]==='You'), rows=lb.map((r,i)=>[r,i]).filter(([,i])=>i<3||i>=me-1);
+  const lb=[...LB].sort((x,y)=>y[2]-x[2]), me=lb.findIndex(r=>r[0]==='You'), rows=lb.map((r,i)=>[r,i]).filter(([,i])=>S.lbAll||i<3||i>=me-1);
   b.innerHTML=`<div class="qc"><div class="mh"><b>${GW}</b><span>active words</span></div>
       <div class="gnx"><div class="tbar"><i style="width:${part*100}%"></i></div><div class="tf"><span><b>${nx[1]-GW}</b> more to ${nx[0]}</span><b>${fmt(nx[1])}</b></div></div>
       <button class="link sm" data-a="allWords">See all your words${ic('right',17,2.6)}</button></div>
@@ -2238,8 +2252,8 @@ function drawGoals(){
       <button class="gmore" data-a="goalsMore" aria-expanded="${S.gMore}">${S.gMore?'Hide what comes next':'What comes next'}${ic('down',17,2.6)}</button>
       ${S.gMore?`<div class="gnext">${BANDS.map(([c,n,x])=>`<div class="gb"><span class="bdg">${c}</span><span class="m"><b>${n}</b><small>${fmt(x)} active words</small></span></div>`).join('')}</div>`:''}</div>
     <div class="qc lb2 glb"><div class="kr"><span class="klb">Words learned</span><span class="klb">This month</span></div>
-      ${rows.map(([r,i],k)=>`${k&&i-rows[k-1][1]>1?'<div class="lgap" aria-hidden="true">···</div>':''}<div class="lr ${r[0]==='You'?'me':''}"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span>${ini(r[0])}<span class="nm">${r[0]}</span><span class="sc"><b>${r[2]}</b><small>words</small></span></div>`).join('')}
-      <button class="link sm" data-a="lbFull">See the full leaderboard${ic('right',17,2.6)}</button></div>`;
+      ${rows.map(([r,i],k)=>`${k&&i-rows[k-1][1]>1?'<div class="lgap" aria-hidden="true">···</div>':''}<div class="lr ${r[0]==='You'?'me':''}"><span class="rk ${i<3?'r'+(i+1):''}">${i+1}</span><span class="nm">${r[0]}</span><span class="sc"><b>${r[2]}</b><small>words</small></span></div>`).join('')}
+      <button class="link sm" data-a="lbFull" aria-expanded="${S.lbAll}">${S.lbAll?'Show less':'See the full leaderboard'}${ic('down',17,2.6)}</button></div>`;
 }
 const PDAYS={12:[0,'Nothing yet today'],11:[16,'Chat with Charles · 12 flashcards'],10:[12,'Story: L’horloge du voisin · 8 flashcards'],9:[14,'Chat with Elisa'],8:[18,'Chat with Jeanne · 10 flashcards'],7:[9,'15 flashcards'],6:[21,'Chat with Ben · one video'],5:[11,'Chat with Claire'],4:[13,'Story: Les clés de la fleuriste'],3:[10,'Chat with Charles'],2:[0,'No practice'],1:[8,'10 flashcards']};
 function progressPage(){S.pDay=12;openPage(top('Your progress')+'<div class="ph-body gp" id="ppBody"></div>');drawProgress();fillOnce(document.getElementById('ppBody'),'progress')}
@@ -2560,13 +2574,13 @@ const ORG={lib:['Library','lib'],imp:['Imported','import']};
 const libRow=(x,o)=>{
   const tail=o?'':ic('right',18,2.4);
   if(x.kind==='pl'||x.kind==='vid'){
-    const meta=o&&o.org?`<span class="sln"><span class="slb">${ic(ORG[o.org][1],15,2.2)}${ORG[o.org][0]}</span><span class="lvl">${x.lvl}</span><span class="sdt">${o.det} · ${kwOf(x)}% known</span></span>`:kline(x,{pre:x.ch,det:o&&o.det||(x.kind==='pl'?'Playlist · '+x.ids.length+' videos':'')});
+    const meta=o&&o.org?`<span class="sln"><span class="slb">${ic(ORG[o.org][1],15,2.2)}${ORG[o.org][0]}</span><span class="lvl">${x.lvl}</span><span class="sdt">${kdet(o.det,x)}</span></span>`:kline(x,{pre:x.ch,det:o&&o.det||(x.kind==='pl'?'Playlist · '+x.ids.length+' videos':'')});
     return x.kind==='pl'?`<button class="lrow" data-a="openPl" data-v="${x.k}"><span class="lc stack"><img src="${YT(x.ids[0])}" alt=""></span><span class="m"><b>${x.t}</b>${meta}</span>${tail}</button>`
       :`<button class="lrow" data-a="${x.id?'watchId':'toast'}" data-v="${x.id||'Opens “'+x.t+'”'}"><span class="lc wide"><img src="${x.id?YT(x.id):x.img}" alt=""></span><span class="m"><b>${x.t}</b>${meta}</span></button>`;
   }
   const cov=x.gly?`<span class="gly">${x.gly}</span>`:`<img class="${x.full?'':'ct'}" src="${x.img}" alt="">`;
   const det=o&&o.det!==undefined?o.det:x.page?`Page ${x.page} of ${x.pages}`:'';
-  return `<button class="lrow" data-a="openRead" data-v="${x.k}"><span class="lc" style="background:${x.bg}">${cov}</span><span class="m"><b>${x.t}${x.fresh&&o&&o.why?'<i class="nwb">New</i>':''}</b>${o&&o.org?sline(x,(det?det+' · ':'')+kwOf(x)+'%\u00a0known'):kline(x,{det})}${o&&o.why?`<small class="swy">${o.why}</small>`:''}</span></button>`;
+  return `<button class="lrow" data-a="openRead" data-v="${x.k}"><span class="lc" style="background:${x.bg}">${cov}</span><span class="m"><b>${x.t}${x.fresh&&o&&o.why?'<i class="nwb">New</i>':''}</b>${o&&o.org?sline(x,kdet(det,x)):kline(x,{det})}${o&&o.why?`<small class="swy">${o.why}</small>`:''}</span></button>`;
 };
 /* Collapsible section heading, shared by the libraries and Saved. */
 const secH=(k,label,n)=>{const open=S.libOpen[k]!==false;return `<button class="sech" data-a="secTog" data-v="${k}" aria-expanded="${open}"><b>${label}</b><span class="n">${n}</span><span class="sp"></span>${ic('down',20,2.6)}</button>`};
@@ -2589,7 +2603,7 @@ function drawLib(){
   const grp=r?[['cb','Collections &amp; books'],['short','Short texts']]:[['pl','Playlists'],['vid','Videos']];
   const tile=x=>x.kind==='pl'
     ?`<button class="bt v" data-a="openPl" data-v="${x.k}"><span class="bc v" style="--c:${CH_BG[x.ch]||'#DDD'}"><img src="${YT(x.ids[0]).replace('hqdefault','mqdefault')}" alt=""></span><b>${x.t}</b>${kline(x)}<small>${x.ch} · ${x.ids.length} videos</small></button>`
-    :`<button class="bt" data-a="openRead" data-v="${x.k}"><span class="bc" style="--c:${x.bg}"><img src="${x.img}" alt=""></span><b>${x.t}</b>${kline(x)}<small class="bn">${x.n}</small></button>`;
+    :`<button class="bt" data-a="openRead" data-v="${x.k}"><span class="bc" style="--c:${x.bg}"><img src="${x.img}" alt=""></span><b>${x.t}</b><span class="sln kln">${kw(x)}</span><small class="bn blv"><span class="lvl">${x.lvl}</span>${x.n}</small></button>`;
   const name=LIB_LVLS.find(l=>l[0]===S.libLvl)[1];
   b.innerHTML=`<div class="libbar"><button class="chp lv" data-a="libLvl" aria-haspopup="listbox" aria-expanded="${!!S.libMenu}">${S.libLvl} · ${name}${ic('down',18,2.6)}</button>
     ${S.libMenu?`<div class="menu lvm" role="listbox" aria-label="Level">${LIB_LVLS.map(([l,n])=>`<button role="option" aria-selected="${l===S.libLvl}" data-a="libSet" data-v="${l}"><b>${l}</b><small>${n}</small><span class="ck">${l===S.libLvl?ic('chk',18,2.8):''}</span></button>`).join('')}</div>`:''}</div>
@@ -3097,7 +3111,7 @@ function onAct(e){
     case 'opGo': if(v==='read'){closeSheet();closePage(true);S.tab='discover';S.discTab='read';render();readerPage()}else jump(v);break;
     case 'goals': goalsPage();break;
     case 'goalsMore':{S.gMore=!S.gMore;drawGoals();if(S.gMore){const g=app.querySelector('.gnext'),c=g&&g.closest('.ph-body');if(c){const d=g.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom+16;if(d>0)c.scrollBy({top:d,behavior:'smooth'})}}break}
-    case 'lbFull': closePage(true);S.tab='challenge';S.chTab='board';S.bSeg='Words';render();break;
+    case 'lbFull':{S.lbAll=!S.lbAll;drawGoals();const g=app.querySelector('.glb'),c=g&&g.closest('.ph-body');if(c){const d=g.getBoundingClientRect().bottom-c.getBoundingClientRect().bottom+16;if(d>0)c.scrollBy({top:d,behavior:'smooth'})}break}
     case 'progress': progressPage();break;
     case 'pDay': S.pDay=+v;drawProgress();break;
     case 'allWords': closePage(true);S.tab='review';S.rvTab='words';S.wView='map';render();break;
