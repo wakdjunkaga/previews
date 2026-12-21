@@ -1479,12 +1479,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
   .fsq{position:absolute;z-index:61;top:calc(12px + env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#FFFFFF;font:650 15px Figtree,sans-serif;opacity:0;visibility:hidden;transition:opacity .2s}
   .scrim.on.focus~.fsq{opacity:1;visibility:visible}
   .fsq[hidden]{display:none}
-  .lnq{position:absolute;z-index:61;top:calc(12px + env(safe-area-inset-top));left:14px;display:flex;height:44px;border-radius:999px;background:rgba(255,255,255,.16);opacity:0;visibility:hidden;transition:opacity .2s}
+  .lnq{position:absolute;z-index:61;top:calc(12px + env(safe-area-inset-top));left:14px;display:grid;grid-template-columns:auto auto;gap:8px 10px;align-items:center;justify-items:start;opacity:0;visibility:hidden;transition:opacity .2s}
+  .lnq span{color:#FFFFFF;font:650 15px Figtree,sans-serif}
+  .lns{display:flex;height:44px;border-radius:999px;background:rgba(255,255,255,.16)}
   .scrim.on.focus~.lnq{opacity:1;visibility:visible}
-  .lnq button{position:relative;z-index:0;height:44px;padding:0 15px;border:0;background:none;color:#FFFFFF;font:650 15px Figtree,sans-serif;white-space:nowrap}
+  .lnq button{position:relative;z-index:0;height:44px;padding:0 14px;border:0;background:none;color:#FFFFFF;font:650 15px Figtree,sans-serif;white-space:nowrap}
   .lnq button[aria-pressed="true"]{color:var(--ink)}
   .lnq button[aria-pressed="true"]::before{content:'';position:absolute;z-index:-1;inset:4px;border-radius:999px;background:#FFFFFF}
-  .scrim.on.focus~.sheet{max-height:calc(100% - 66px - env(safe-area-inset-top))}
+  .scrim.on.focus~.sheet{max-height:calc(100% - 118px - env(safe-area-inset-top))}
   /* Full screen and Home Screen: keep clear of the camera and the home bar. Both are 0 in a normal browser tab. */
   .app::before,.page::before{content:'';flex:none;height:env(safe-area-inset-top)}
   .page.chat::before{background:var(--card)}
@@ -1554,7 +1556,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 @media (max-width:350px){.fhd2:has(.rcz){padding-left:16px;padding-right:16px}.fhd2:has(.rcz) .tt b{padding-right:104px;font-size:18px}.sset{left:16px}.rcz{right:16px;padding:0 10px;gap:5px;font-size:13.5px}.fc.y .foot.go{padding:0 16px 16px}.foot.go .rgo{height:50px}}
 @media (max-height:600px){.fhd2:has(.rcz){padding-top:18px}.rcz{top:18px}.fhd2:has(.rcz) .tt small{margin-top:-2px}.rv .fc .face{padding:4px 18px;gap:4px}.rv .fc .big{font-size:23px}.rv .fc .hint{font-size:15px}.fc.y .foot.go{padding-bottom:14px}.foot.go .rgo{height:46px}}
 /* TAI-111 */
-@media (max-width:350px){.fsq{right:10px;padding:0 11px;gap:6px;font-size:14px}.lnq{left:10px}.lnq button{padding:0 12px;font-size:14px}}
+@media (max-width:374px){.fsq{right:10px;padding:0 11px;gap:6px;font-size:14px}.lnq{left:10px;column-gap:7px}.lnq span,.lnq button{font-size:14px}.lnq button{padding:0 10px}}
+@media (max-width:760px) and (max-height:700px){.scrim.on.focus~.sheet .op3>.op-msg{min-height:270px}} /* TAI-125: room for the second row */
+@media (max-width:760px) and (max-height:600px){.scrim.on.focus~.sheet .op3>.op-msg{min-height:236px}}
 /* TAI-112 */
 .glb .lr{min-height:54px}
 .glb .link.sm svg{transition:transform .2s}.glb .link.sm[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -1824,33 +1828,15 @@ h3.d1t{margin:0}
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 34 · December 21</p>
-    <h2>Motion</h2>
-    <div class="seg" id="moSeg"><button data-a="motion" data-v="new" aria-pressed="true">New</button><button data-a="motion" data-v="slow" aria-pressed="false">Slow</button><button data-a="motion" data-v="off" aria-pressed="false">Off</button></div>
-    <h2>Charles, Claire, Gabriel</h2>
-    <div class="seg" id="pvSeg"><button data-a="pvStyle" data-v="video" aria-pressed="true">Current video</button><button data-a="pvStyle" data-v="still" aria-pressed="false">New look (still)</button></div>
-    <h2>Teacher button</h2>
-    <div class="seg" id="tchSeg"><button data-a="tchStyle" data-v="soft" aria-pressed="true">Soft</button><button data-a="tchStyle" data-v="white" aria-pressed="false">White</button><button data-a="tchStyle" data-v="plain" aria-pressed="false">Plain</button></div>
-    <h2>More ideas button</h2>
-    <div class="seg" id="idSeg"><button data-a="ideasStyle" data-v="page" aria-pressed="true">Page</button><button data-a="ideasStyle" data-v="menu" aria-pressed="false">Menu</button></div>
-    <h2>Library links</h2>
-    <div class="seg" id="llSeg"><button data-a="linksStyle" data-v="button" aria-pressed="true">One button</button><button data-a="linksStyle" data-v="tiles" aria-pressed="false">Tiles</button></div>
-    <h2>Today’s card</h2>
+    <p class="sub">Lean prototype 35 · December 21</p>
+    <h2>Speak layout</h2>
+    <div class="seg" id="llSeg"><button data-a="linksStyle" data-v="button" aria-pressed="true">Button</button><button data-a="linksStyle" data-v="tiles" aria-pressed="false">Tiles</button></div>
+    <h2>Speak: More ideas opens</h2>
+    <div class="seg" id="idSeg"><button data-a="ideasStyle" data-v="page" aria-pressed="true">A page</button><button data-a="ideasStyle" data-v="menu" aria-pressed="false">A menu</button></div>
+    <h2>Speak: today’s card</h2>
     <div class="seg w2" id="tkSeg"><button data-a="todayKind" data-v="news" aria-pressed="true">News</button><button data-a="todayKind" data-v="born" aria-pressed="false">Born today</button><button data-a="todayKind" data-v="date" aria-pressed="false">Tradition</button><button data-a="todayKind" data-v="help" aria-pressed="false">Advice</button></div>
-    <h2>Other card pills</h2>
-    <div class="seg" id="plSeg"><button data-a="pillStyle" data-v="white" aria-pressed="true">White</button><button data-a="pillStyle" data-v="ink" aria-pressed="false">Dark</button></div>
-    <h2>Known words</h2>
-    <div class="seg" id="kwSeg"><button data-a="kwStyle" data-v="text" aria-pressed="false">Text</button><button data-a="kwStyle" data-v="ring" aria-pressed="true">Ring</button><button data-a="kwStyle" data-v="bar" aria-pressed="false">Bar</button></div>
-    <h2>Teacher sparkles</h2>
-    <div class="seg" id="tspSeg"><button data-a="tspStyle" data-v="pale" aria-pressed="false">Pale yellow</button><button data-a="tspStyle" data-v="full" aria-pressed="true">Full yellow</button></div>
-    <h2>Discover</h2>
+    <h2>Discover layout</h2>
     <div class="seg" id="d1vSeg"><button data-a="d1view" data-v="rows" aria-pressed="true">Rows</button><button data-a="d1view" data-v="one" aria-pressed="false">One card</button></div>
-    <div id="d1opt" hidden>
-    <h2>Rows: level menu</h2>
-    <div class="seg" id="d1lSeg"><button data-a="d1lvlPos" data-v="list" aria-pressed="true">In the Library</button><button data-a="d1lvlPos" data-v="main" aria-pressed="false">On Read and Watch</button></div>
-    <h2>Rows: Add, Saved, History</h2>
-    <div class="seg" id="d1aSeg"><button data-a="d1actsPos" data-v="top" aria-pressed="true">Top</button><button data-a="d1actsPos" data-v="bottom" aria-pressed="false">Bottom</button></div>
-    </div>
     <h2>Notes</h2>
     <ul>
       <li>Discover: One card is the earlier Read and Watch.</li>
@@ -1858,14 +1844,13 @@ h3.d1t{margin:0}
       <li>Rows: tap a level label to change the level.</li>
       <li>Made for you texts have an emoji on one color.</li>
       <li>Opening: Lucas’s idea, the partner’s message as one card.</li>
-      <li>Phones: choose One button or Tiles on the opening screen.</li>
-      <li>Library links: Tiles puts the library tabs on Speak, Read and Watch.</li>
+      <li>Phones: choose both layouts on the opening screen.</li>
+      <li>Speak layout: Tiles also changes Discover’s One card.</li>
       <li>Cards: tap the first label to see where it comes from.</li>
       <li>Speak labels open More ideas; the date opens Daily messages.</li>
       <li>Read and Watch labels open the Library, Made for you, or History.</li>
       <li>History: a new tab in More to read and More to watch.</li>
       <li>Browse more: a bold label with its own icon.</li>
-      <li>Motion: Slow is quarter speed; Off is Prototype 18.</li>
       <li>Flashcards: tap to flip; swipe right for Good, left for Again.</li>
       <li>Passive counts every word you understand, Active included.</li>
       <li>Roleplays: each has its own character; you choose the level.</li>
@@ -1882,7 +1867,6 @@ h3.d1t{margin:0}
       <li>Speak: today’s card comes first, in four kinds.</li>
       <li>Partner picker: tap to select; tap again for the bio.</li>
       <li>Speaker plays a voice sample; Jeanne has none yet.</li>
-      <li>Only the selected face moves; New look is a still.</li>
       <li>Cards show English; no time estimates.</li>
       <li>Ask Lucas: photo opens his bio; What next? reopens the opening.</li>
       <li>Review: tap a count, then try Customize.</li>
@@ -1898,7 +1882,7 @@ h3.d1t{margin:0}
       <li>Challenge today: the question card uses Charles’s tint.</li>
       <li>Debates: game tiles split in two.</li>
       <li>Debate: pick a side, then three rounds.</li>
-      <li>More ideas: Menu opens a sheet; Page stays the default.</li>
+      <li>More ideas: a page by default, or a menu.</li>
       <li>Partners go by name; the noun is “tutor.”</li>
       <li>Your chats: labels, “You:”, and More tutors below.</li>
     </ul>
@@ -2193,7 +2177,7 @@ const SPK2 = '<svg viewBox="8 4 28 28" aria-hidden="true"><path fill="#171910" d
 const wave = n => '<span class="wave">'+Array.from({length:n},(_,i)=>`<i style="height:${6+Math.round(Math.abs(Math.sin(i*1.7))*16)}px"></i>`).join('')+'</span>';
 
 const phone = document.getElementById('phone');
-phone.innerHTML = `<div class="app" id="app"></div><div class="scrim" id="scrim" data-a="closeSheet"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div><div class="lnq" id="lnq" role="group" aria-label="Speak, Read and Watch layout"><button data-a="launchLinks" data-v="button">One button</button><button data-a="launchLinks" data-v="tiles">Tiles</button></div><button class="fsq" id="fsq" data-a="fullscreen" data-v="launch"></button><div class="toast" id="toast"></div>`;
+phone.innerHTML = `<div class="app" id="app"></div><div class="scrim" id="scrim" data-a="closeSheet"></div><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div><div class="lnq" id="lnq"><span>Speak</span><div class="lns" id="lnS" role="group" aria-label="Speak layout"><button data-a="launchLinks" data-v="button">Button</button><button data-a="launchLinks" data-v="tiles">Tiles</button></div><span>Discover</span><div class="lns" id="lnD" role="group" aria-label="Discover layout"><button data-a="launchDisc" data-v="rows">Rows</button><button data-a="launchDisc" data-v="one">One card</button></div></div><button class="fsq" id="fsq" data-a="fullscreen" data-v="launch"></button><div class="toast" id="toast"></div>`;
 const app = document.getElementById('app');
 const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
 
@@ -3418,8 +3402,6 @@ function onAct(e){
     case 'fsBack': openingSheet(true);break;
     case 'settings': openSheet(`<div class="sh-top"><h3>Settings</h3><button class="x" data-a="closeSheet" aria-label="Close">${ic('x',18,2.4)}</button></div><div class="sh-body">
       ${innerWidth<=760&&!fsInstalled()?`<button class="qrow" data-a="fullscreen" id="fsRow"><span>Full screen (prototype)</span><small class="muted">${fsOn()?'On':'Off'}</small>${ic('right',16,2.4)}</button>`:''}
-      <button class="qrow" data-a="motion" data-v="next"><span>Motion (prototype)</span><small class="muted">${MOL[S.motion]}</small>${ic('right',16,2.4)}</button>
-      <button class="qrow" data-a="tchStyle" data-v="next"><span>Teacher button (prototype)</span><small class="muted">${{soft:'Soft',white:'White',plain:'Plain'}[S.tch]}</small>${ic('right',16,2.4)}</button>
       ${[['Translation language','English'],['Daily goal','10 minutes'],['Voice speed','Normal'],['Notifications','On']].map(([a,b])=>`<button class="qrow" data-a="toast" data-v="${a}"><span>${a}</span><small class="muted">${b}</small>${ic('right',16,2.4)}</button>`).join('')}</div>`);break;
     case 'ask':{const [q,ans]=TEACHER_Q[S.tab][+v];document.getElementById('qa').innerHTML=`<div class="ans"><h4>${q}</h4><p>${ans}</p></div><button class="link" style="margin-top:8px" data-a="teacherBack">${ic('back',16,2.4)}Other questions</button>`;lkFix();fadeUp(document.querySelector('#qa .ans'));break}
     case 'teacherBack': if(S.lk!=='cur'&&document.getElementById('lkf')){lkQs();anim(document.getElementById('qa'),[{opacity:0},{opacity:1}],{d:'fast'})}else teacherSheet();break;
@@ -3494,7 +3476,8 @@ function onAct(e){
     case 'tchStyle': S.tch=v==='next'?{soft:'white',white:'plain',plain:'soft'}[S.tch]:v;syncSegs();closeSheet();render();break;
     case 'todayKind': S.tkind=v;CARDS[0]=TODAYS[v];syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();break;
     case 'launchLinks': S.links=v;syncSegs();render();break; /* TAI-111: the opening sheet stays open */
-    case 'linksStyle': S.links=v;syncSegs();closeSheet();closePage(true);if(S.tab!=='discover'){S.tab='speak';S.speakTab='chat'}render();break; /* TAI-108 round 2 */
+    case 'launchDisc': S.disc=v;S.d1menu=false;d1opts();syncSegs();render();break; /* TAI-125 */
+    case 'linksStyle': S.links=v;syncSegs();closeSheet();closePage(true);if(S.tab!=='discover'||D1()){S.tab='speak';S.speakTab='chat'}render();break; /* TAI-108 round 2 */
     case 'pillStyle': S.pills=v;syncSegs();closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';render();break;
     case 'answerCard': openCardChat(CARDS[+v]);break;
     case 'opStart': closeSheet();closePage(true);S.tab='speak';S.speakTab='chat';S.card=0;render();openCardChat(CARDS[0]);break;
@@ -3572,7 +3555,7 @@ function ideaGo(v){
   S.topicGrp={starters:'Starters',roleplay:'Roleplays',games:'Games & debates'}[v];topicsPage();
 }
 const MOL={new:'New',slow:'Slow',off:'Off'};
-function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['llSeg',S.links],['lnq',S.links],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
+function syncSegs(){[['moSeg',S.motion],['tchSeg',S.tch],['tkSeg',S.tkind],['plSeg',S.pills],['idSeg',S.ideas],['llSeg',S.links],['lnS',S.links],['lnD',S.disc],['d1vSeg',S.disc],['pkSeg',S.picker],['pvSeg',S.pv]].forEach(([id,cur])=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===cur)))}
 function mix(){
   const D={words:CARDS_RV.words.map(c=>({...c,type:'word'})),recall:CARDS_RV.recall.map(c=>({...c,type:'recall'})),mistakes:CARDS_RV.mistakes.map(c=>({...c,type:'mistake'}))};
   const pk=rvPicked(), L=[];for(let i=0;i<3;i++)pk.forEach(k=>{if(D[k][i])L.push(D[k][i])});return L;
@@ -3763,7 +3746,7 @@ app.addEventListener('click',e=>{
   const x=S.discTab==='read'&&readItem(l.closest('.bt').dataset.v),lv=l.textContent.trim();
   libraryPage(x&&(x.fy||x.from==='lucas')?'fy':'lib');S.libLvl=lv;drawLib();
 },true);
-const d1opts=()=>{app.classList.toggle('disc-rows',D1());document.getElementById('d1opt').hidden=!D1();document.querySelectorAll('#d1vSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.disc))};
+const d1opts=()=>{app.classList.toggle('disc-rows',D1());document.querySelectorAll('#d1vSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.disc))};
 d1opts();
 function d1act(e){
   const el=e.target.closest('[data-a^="d1"]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
