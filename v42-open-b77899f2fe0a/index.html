@@ -721,8 +721,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2F6FEB;outline-
 .ttile{position:relative;border:0;border-radius:24px;min-height:150px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
 .ttile .pp{font:800 20px Figtree,sans-serif}
 .ttile img{position:absolute;top:10px;right:10px;width:60px;height:60px;object-fit:contain}
-.ttile .nm{font:700 18px Figtree,sans-serif;display:flex;align-items:center;justify-content:space-between}
-.ttile .nm span{width:34px;height:34px;border-radius:50%;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.ttile .nm{display:block;font:700 18px Figtree,sans-serif}
 .mbar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:#FFFFFF;margin-top:8px}
 .wchips{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto;scrollbar-width:none}
 .wchips button{flex:none;height:38px;border-radius:999px;border:0;background:#FFFFFF;padding:0 14px;font:700 14.5px Figtree,sans-serif;display:flex;align-items:center;gap:6px}
@@ -1828,7 +1827,7 @@ h3.d1t{margin:0}
 <div class="stage">
   <aside class="side" aria-label="About this prototype">
     <h1>Teacher AI V4.2</h1>
-    <p class="sub">Lean prototype 35 · December 21</p>
+    <p class="sub">Lean prototype 36 · December 21</p>
     <h2>Speak layout</h2>
     <div class="seg" id="llSeg"><button data-a="linksStyle" data-v="button" aria-pressed="true">Button</button><button data-a="linksStyle" data-v="tiles" aria-pressed="false">Tiles</button></div>
     <h2>Speak: More ideas opens</h2>
@@ -2397,7 +2396,7 @@ function renderWords(){
     const TT=[['Travel','travel',70,22],['Food','food',60,24],['Home','everyday',54,20],['Your city','city',48,18],['Weekend','weekend',46,22],['Arts','arts',38,16]];
     h+=`<button class="askl" data-a="focusAsk"><span class="aim">${SPK2}</span>Ask Lucas what to focus on</button>
     <div class="tgrid"><button class="tmake" data-a="toast" data-v="Make your own topic"><span>${ic('plus',22,2.4)}</span>Make your own</button>
-    ${TT.map(([nm,k,a,p])=>`<button class="ttile" style="background:${TCOL[k][0]}" data-a="toast" data-v="Opens ${nm} words"><span class="pp">${a}%</span><img src="${TIMG[k]}" alt=""><span><span class="nm">${nm}<span data-a="toast" data-v="Practice ${nm} words in a chat">${ic('speak',18)}</span></span><span class="mbar"><i style="width:${a-p}%;background:var(--pine)"></i><i style="width:${p}%;background:var(--seine)"></i></span></span></button>`).join('')}</div>`;
+    ${TT.map(([nm,k,a,p])=>`<button class="ttile" style="background:${TCOL[k][0]}" data-a="toast" data-v="Opens ${nm} words"><span class="pp">${a}%</span><img src="${TIMG[k]}" alt=""><span><span class="nm">${nm}</span><span class="mbar"><i style="width:${a-p}%;background:var(--pine)"></i><i style="width:${p}%;background:var(--seine)"></i></span></span></button>`).join('')}</div>`;
   } else {
     const W=[['la gare','train station','n'],['les toits','the roofs','n'],['neiger','to snow','p'],['l’hiver','winter','p'],['le marché','market','p'],['froid','cold','a'],['le week-end','weekend','a'],['la montagne','mountain','a'],['manger','to eat','a']];
     h+=`<div class="wchips">${[['all','All'],['n','New'],['p','Passive'],['a','Active']].map(([k,l])=>`<button aria-pressed="${S.wSt===k}" data-a="wSt" data-v="${k}">${k!=='all'?`<i style="background:${k==='p'?PHALF:SCOL[k]}"></i>`:''}${l}</button>`).join('')}</div>
